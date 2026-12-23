@@ -36,6 +36,281 @@ img{display:block;max-width:100%}
 .btn:hover{background:#1f5359}
 :focus-visible{outline:3px solid var(--sea);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.v3d{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#f4f8f7,#d6e2e0 60%,#b9cdca);min-height:340px;touch-action:pan-y}
+.v3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.v3d canvas:active{cursor:grabbing}
+.v3d .vs{position:absolute;inset:0;display:grid;place-items:center;color:#2b6870;font-weight:600;font-size:15px;pointer-events:none;transition:opacity .4s}
+.v3d .vs.off{opacity:0}
+.v3d .vc{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.v3d .vc button{width:40px;height:40px;border-radius:50%;border:0;background:#0d1717d9;color:#fff;font:700 17px "Source Sans 3",sans-serif;cursor:pointer;display:grid;place-items:center}
+.v3d .vc button:hover{background:#2b6870}
+.v3d .vh{position:absolute;left:14px;bottom:14px;font-size:13px;color:#2f4a4a;background:#ffffffb3;padding:4px 10px;border-radius:99px}
+.v3d.clear{background:none}
+
+/* carrossel 3D */
+.car3d{position:relative;height:clamp(360px,48vw,560px);perspective:1100px;overflow:hidden;border-radius:18px;background:radial-gradient(90% 80% at 50% 35%,#ffffff,#dfe8e6 60%,#c9d8d5);user-select:none;touch-action:pan-y;cursor:grab}
+.car3d.dragging{cursor:grabbing}
+.car3d .ring{position:absolute;left:50%;top:46%;transform-style:preserve-3d}
+.car3d .it{position:absolute;left:0;top:0;border-radius:14px;background:#fff;box-shadow:0 14px 30px #0d17172e;overflow:hidden;border:0;padding:0;cursor:pointer;backface-visibility:hidden}
+.car3d .it img{width:100%;height:100%;object-fit:contain;padding:5%;pointer-events:none}
+.car3d .it.front{outline:3px solid var(--teal);outline-offset:-3px}
+.car3d .floor{position:absolute;left:15%;right:15%;bottom:9%;height:40px;background:radial-gradient(closest-side,#0d171733,transparent);pointer-events:none}
+.carbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.carbar .nm{font:700 18px Archivo,sans-serif;min-height:44px}
+.carbar .nm small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.carbar .ctr{display:flex;gap:6px;flex-wrap:wrap}
+.cbtn{min-width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Source Sans 3",sans-serif;cursor:pointer;padding:0 14px}
+.cbtn:hover{border-color:var(--teal)}
+.gridv{display:none!important;margin-top:18px}
+.gridv.on{display:grid!important}
+/* slider de renders */
+.sl{position:relative;border-radius:18px;overflow:hidden;background:#0d1717;aspect-ratio:16/9}
+.sl .sd{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;border:0;padding:0;background:none;cursor:zoom-in;width:100%;height:100%}
+.sl .sd.on{opacity:1;z-index:1}
+.sl .sd img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.02);transition:transform 7s linear}
+.sl .sd.on img{transform:scale(1.09)}
+.sl .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px clamp(16px,3vw,32px) clamp(14px,2.4vw,26px);background:linear-gradient(transparent,#0d1717e0);color:#fff;pointer-events:none}
+.sl .cap b{display:block;font:800 clamp(20px,2.4vw,30px)/1.1 Archivo,sans-serif}
+.sl .cap span{font-size:15px;color:#c9dcd8}
+.sl .ar{position:absolute;top:50%;translate:0 -50%;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#ffffffd9;color:#0d1717;font-size:24px;cursor:pointer}
+.sl .ar.l{left:12px}.sl .ar.r{right:12px}
+.sl .pg{position:absolute;right:16px;top:14px;z-index:3;font:700 14px "Source Sans 3",sans-serif;color:#fff;background:#0d171799;padding:4px 10px;border-radius:99px}
+.sl .bar{position:absolute;left:0;top:0;height:3px;background:var(--mint);z-index:3;width:0}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;width:120px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.6;transition:opacity .3s,border-color .3s;background:none}
+.thumbs button.on{opacity:1;border-color:var(--teal)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.sl{aspect-ratio:4/3}.thumbs button{width:90px}}
+/* videos */
+.vid,.xp{isolation:isolate}
+.vid img,.xp img{animation:pan 14s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes pan{from{transform:scale(1)}to{transform:scale(1.12) translateX(-2%)}}
+.pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;z-index:2;transition:transform .3s}
+.pl::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid #ffffffb0;animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.vid:hover .pl,.xp:hover .pl{transform:scale(1.1)}
+.vid::after,.xp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0d171799);z-index:1;pointer-events:none}
+.vid>span,.xp>span{z-index:2}
+.vid{box-shadow:0 18px 40px #0d171733}
+@media(max-width:600px){.pl{width:52px;height:52px;top:40%}.pl svg{width:18px}}
+
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:f}
+.ctx div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.ctx div.now{background:var(--btn);border-color:var(--btn);color:#fff}
+.ctx b{display:inline-block;font:800 14px Archivo,sans-serif;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--teal) 18%,var(--card));color:var(--link);margin-bottom:10px}
+.ctx .now b{background:#ffffff2e;color:#fff}
+.ctx h3{font-size:19px;margin-bottom:6px}.ctx p{margin:0;font-size:15px;color:var(--mut)}.ctx .now p{color:#dbeeea}
+@media(max-width:760px){.ctx{grid-template-columns:minmax(0,1fr)}}
+.ideas{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:0}
+.ideas .zoom{background:#000}
+.ideas ul{margin:14px 0 0;padding-left:20px}
+.reals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.reals figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
+.reals img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:14px}
+.reals figcaption{padding:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.reals figcaption b{display:block;color:var(--ink);font:700 17px Archivo,sans-serif}
+@media(max-width:860px){.ideas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.reals{grid-template-columns:minmax(0,1fr)}}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.ptabs button{min-height:48px;padding:8px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px}
+.ptabs button i{width:12px;height:12px;border-radius:50%}
+.ptabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pp{display:none}.pp.on{display:block}
+.pp .lead2{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:18px;color:var(--mut)}
+.pp .lead2 b{color:var(--ink)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.st .zoom{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.st .zoom img{aspect-ratio:16/10;object-fit:cover}
+.st div{padding:16px 18px 18px}
+.st small{display:inline-block;font:800 13px Archivo,sans-serif;color:#fff;background:var(--teal);border-radius:99px;padding:2px 9px;margin-bottom:8px}
+.st h3{font-size:18px;margin-bottom:6px}.st p{margin:0;font-size:15px;color:var(--mut)}
+.pd{margin-top:22px}
+.pd h3{font-size:20px;margin-bottom:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip figure{flex:none;width:min(360px,78vw);margin:0;scroll-snap-align:start}
+.strip .zoom img{aspect-ratio:16/10;object-fit:cover}
+.strip figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:860px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.cmp{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--deep);color:#fff;font:700 16px Archivo,sans-serif}
+.cmp tbody th{color:var(--mut);font-weight:600;width:18%}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.sim div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sim h3{font-size:19px;margin-bottom:8px}.sim ul{margin:0;padding-left:20px;font-size:16px}.sim li{margin-bottom:6px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+.blend{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px);align-items:center;margin-bottom:26px}
+@media(max-width:860px){.blend{grid-template-columns:minmax(0,1fr)}}
+.refs{margin:0;padding-left:20px;font-size:16px}.refs li{margin-bottom:10px;overflow-wrap:anywhere}
+.tgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tgal .zoom img{aspect-ratio:16/10;object-fit:cover}
+@media(max-width:700px){.tgal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none}}
+.ideas-t{margin:clamp(40px,6vw,64px) 0 18px}
+.tend{background:radial-gradient(120% 90% at 80% 20%,#2f6f77 0,#173a3e 45%,#0d1717 100%);color:#fff;overflow:hidden}
+.tend h2{color:#fff}.tend p{color:#cfe6e2;max-width:46ch}
+.tend .k{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.04em;color:#8fd3c9;margin-bottom:8px}
+.tend-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tend ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.tend li{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;color:#e6f2f0}
+.tend li i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #ffffff55}
+.tend li b{color:#fff}
+.tend-f{position:relative;perspective:1200px}
+.tend-ph{display:block;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:none;cursor:zoom-in;box-shadow:0 30px 70px #0008;position:relative;z-index:1}
+.tend-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s ease}
+.tend-ph:hover img{transform:scale(1.05)}
+.tend-glow{position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,#5fb8ad,#d4f000,#ffffff,#3d8089,#5fb8ad);filter:blur(60px);opacity:.35;animation:tspin 14s linear infinite}
+@keyframes tspin{to{transform:rotate(1turn)}}
+.tend .tag{position:absolute;z-index:2;background:#fff;color:#0d1717;font-weight:700;font-size:14px;padding:7px 12px;border-radius:99px;box-shadow:0 10px 24px #0005;white-space:nowrap}
+.tend .tag em{font-style:normal}.tend h2+p{margin-top:12px}
+.tend .tag::after{content:"";position:absolute;left:18px;bottom:-6px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+html.js .tend .wrap .tend-ph{opacity:0;transform:rotateY(-18deg) rotateX(6deg) scale(.92);transition:opacity .9s ease .1s,transform 1.1s cubic-bezier(.2,.8,.2,1) .1s}
+html.js .tend .wrap.in .tend-ph{opacity:1;transform:none;animation:tfloat 6s ease-in-out 1.3s infinite}
+@keyframes tfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+html.js .tend .tag,html.js .tend li{opacity:0;transform:translateY(14px) scale(.8)}
+html.js .tend .wrap.in .tag{animation:tpop .6s cubic-bezier(.3,1.6,.5,1) forwards,tbob 4s ease-in-out infinite;animation-delay:calc(.9s + var(--d)*.35s),calc(1.6s + var(--d)*.35s)}
+html.js .tend .wrap.in li{animation:tpop .5s ease forwards;animation-delay:calc(.3s + var(--d)*.2s)}
+@keyframes tpop{to{opacity:1;transform:none}}
+@keyframes tbob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:860px){.tend-g{grid-template-columns:minmax(0,1fr)}.tend .tag{font-size:12px;padding:5px 9px}.tend .tag em{display:none}}
+@media (prefers-reduced-motion:reduce){.tend-glow,html.js .tend .wrap.in .tend-ph{animation:none}html.js .tend .tag,html.js .tend li,html.js .tend .wrap .tend-ph{opacity:1;transform:none;animation:none}}
+.pc .im.f3im{background:radial-gradient(80% 80% at 50% 45%,#fff6e6,#e9d3ad);display:grid;place-items:center}.pc .im.f3im img{width:auto;height:88%;object-fit:contain;filter:drop-shadow(0 12px 14px #0004);transition:transform .5s}.pc:hover .im.f3im img{transform:scale(1.06) rotate(-2deg)}
+.ftl{max-width:70ch;font-size:17px;margin:0 0 20px}
+.ftg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ftg article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.ftg article:hover{transform:translateY(-5px);box-shadow:0 16px 32px #0d17171f}
+.ftg article::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--teal),#f2a531);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--d)*.12s)}
+.wrap.in .ftg article::before,html:not(.js) .ftg article::before{transform:scaleX(1)}
+.ft-k{font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.ftg h3{font-size:21px;margin:6px 0 8px}.ftg h3 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.ftg p{margin:0;font-size:15px;color:var(--mut)}
+.ftg .star{grid-column:span 4;background:var(--btn);border-color:var(--btn);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center}
+.ftg .star .ft-k{color:#bfe3dc;grid-column:1/-1}.ftg .star h3{color:#fff;margin:0}.ftg .star h3 small{color:#cde8e3}.ftg .star p{color:#dbeeea;font-size:16px}
+.ftc{margin-top:18px;padding:18px 22px;border-radius:14px;background:color-mix(in srgb,var(--teal) 12%,var(--card));border-left:4px solid var(--teal)}
+.ftc b{display:block;margin-bottom:6px;font-size:17px}.ftc p{margin:0;max-width:80ch}
+@media(max-width:960px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftg .star{grid-column:span 2}}
+@media(max-width:560px){.ftg{grid-template-columns:minmax(0,1fr)}.ftg .star{grid-column:auto;grid-template-columns:minmax(0,1fr)}}
+.obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ob{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.ob-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ob-h small{font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 10px 4px 5px;border-radius:99px}
+.pill.ok{background:color-mix(in srgb,var(--teal) 16%,var(--card));color:var(--link)}
+.ob h3{font-size:22px;margin:0 0 14px}
+.ob p{margin:0 0 10px;font-size:16px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px}
+.ob p b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding-top:2px}
+.ob-b b{color:var(--teal)!important}
+.meter{height:10px;border-radius:99px;background:color-mix(in srgb,var(--teal) 12%,var(--card));overflow:hidden;margin-top:16px}
+.meter i{display:block;height:100%;width:calc(var(--v)*100%);border-radius:99px;background:linear-gradient(90deg,var(--teal),#f2a531);transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.wrap.in .meter i,html:not(.js) .meter i{transform:scaleX(1)}
+.obf{margin-top:16px;background:#fbf4e6;border:1px solid #efdcb6;border-radius:16px;padding:18px 22px}
+.obf-t{display:flex;align-items:center;gap:10px}.obf h3{font-size:20px;margin:0}
+.obf p{margin:10px 0 6px}.obf ul{margin:0;padding-left:22px}
+.obv{max-width:none;margin:16px 0 0;padding:18px 22px;border-radius:16px;background:var(--btn);color:#fff;font-size:18px}
+.obv b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#bfe3dc;margin-bottom:4px}
+@media(max-width:760px){.obj{grid-template-columns:minmax(0,1fr)}.ob p{grid-template-columns:minmax(0,1fr);gap:2px}}
+.wipe{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;max-height:680px;margin:0 auto 22px;background:#111;user-select:none;box-shadow:0 30px 60px #0007}
+.wipe>img,.wipe-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wipe-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.wipe-a img{background:#eee}
+.wipe-h{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 12px #0006}
+.wipe-h i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#0d1717;display:grid;place-items:center;font:800 16px Archivo,sans-serif;font-style:normal;box-shadow:0 6px 16px #0005}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.wl{position:absolute;top:14px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;pointer-events:none}
+.wl.l{left:14px;background:#fff;color:#0d1717}.wl.r{right:14px;background:#0d1717d9;color:#fff}
+.vs2{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;margin-bottom:22px}
+.vs2 article{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+.vs2 small{font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#8fd3c9}
+.vs2 h3{color:#fff;font-size:21px;margin:4px 0 4px}.vs2 p{margin:0 0 12px;color:#bcd3cf;font-size:15px}
+.vs2 .zoom{border:0;padding:0;border-radius:10px;overflow:hidden;display:block;width:100%}
+.vs2 .zoom img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s}.vs2 .zoom:hover img{transform:scale(1.04)}
+.vs2-ar{display:grid;place-items:center}.vs2-ar span{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px;animation:f3nx 1.6s ease-in-out infinite}
+@keyframes f3nx{50%{transform:translateX(5px)}}
+.cmp-d{color:#e6f2f0;background:#ffffff0d!important;border-color:#ffffff22!important}.cmp-d th,.cmp-d td{border-color:#ffffff22!important}.cmp-d thead th{color:#fff}.cmp-d tbody th{color:#8fd3c9}
+.sim-d>div{background:#ffffff10!important;border-color:#ffffff22!important;color:#d6e3e0}.sim-d h3{color:#fff}
+@media(max-width:760px){.vs2{grid-template-columns:minmax(0,1fr);gap:8px}.vs2-ar span{rotate:90deg}}
+@media (prefers-reduced-motion:reduce){.vs2-ar span{animation:none}}
+.bproc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(18px,3vw,40px);align-items:start;margin:8px 0 18px;padding:clamp(18px,2.6vw,28px);border-radius:18px;background:#ffffff0d;border:1px solid #ffffff22}
+.bproc h3{color:#fff;font-size:24px;margin:0 0 8px}.bproc-t>p{color:#bcd3cf;margin:0 0 16px}
+.bsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bsteps div{display:grid;align-content:start;grid-template-columns:32px minmax(0,1fr);gap:2px 12px;background:#ffffff0f;border-radius:12px;padding:12px 14px}
+.bsteps i{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f2a531;color:#0d1717;font:900 14px Archivo,sans-serif;font-style:normal}
+.bsteps b{color:#fff}.bsteps span{color:#bcd3cf;font-size:15px}
+.bmat{margin:0}.bmat .zoom{border:0;padding:0;border-radius:12px;overflow:hidden;display:block;width:100%;box-shadow:0 18px 40px #0007}
+.bmat img{width:100%;display:block}
+.bmat figcaption{margin-top:12px;color:#d6e3e0}.bmat b{color:#fff;display:block;margin-bottom:6px}
+.bmat ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.bmat li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px}.bmat li span{color:#8fd3c9;font-weight:700}
+.bgain{max-width:none;margin:0 0 22px;padding:14px 18px;border-left:4px solid #f2a531;background:#ffffff0d;border-radius:0 12px 12px 0;color:#e6f2f0}
+@media(max-width:900px){.bproc{grid-template-columns:minmax(0,1fr)}.bmat{max-width:420px}}
+@media(max-width:560px){.bsteps{grid-template-columns:minmax(0,1fr)}}
+.swb{background:linear-gradient(180deg,#e4efed 0%,#f4f8f7 60%,#eaf2f0 100%)}
+.swb .vs2 article{background:var(--card);border-color:var(--line);box-shadow:0 10px 26px #0d171712}
+.swb .vs2 small{color:var(--teal)}.swb .vs2 h3{color:var(--ink,#0d1717)}.swb .vs2 p{color:var(--mut)}
+.swb .wipe{box-shadow:0 24px 50px #0d171733}
+.swb .bproc{background:var(--card);border-color:var(--line);box-shadow:0 10px 26px #0d171712}
+.swb .bproc h3{color:var(--ink,#0d1717)}.swb .bproc-t>p{color:var(--mut)}
+.swb .bsteps div{background:color-mix(in srgb,var(--teal) 8%,var(--card))}
+.swb .bsteps b{color:var(--ink,#0d1717)}.swb .bsteps span{color:var(--mut)}
+.swb .bmat figcaption{color:var(--mut)}.swb .bmat b{color:var(--ink,#0d1717)}.swb .bmat li span{color:var(--teal)}
+.swb .bgain{background:var(--card);color:inherit;box-shadow:0 6px 18px #0d171710}
+.obg{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#3f9a99 0%,#2c6f74 40%,#173f44 100%);color:#fff;isolation:isolate}
+.obg .wrap{position:relative;z-index:1}
+.obg .head h2{background:linear-gradient(90deg,#fff 0%,#ffe2a8 45%,#fff 70%,#ffd27a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:obsh 6s linear infinite}
+.obg .head h2 .st{vertical-align:-4px;filter:drop-shadow(0 0 8px #f6c453aa);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#f6c453;color:#f6c453;text-shadow:0 0 16px #f6c45399;display:inline-block;animation:obsp 4s ease-in-out infinite}
+.obg .head p{color:#d6ebe7}
+@keyframes obsh{to{background-position:-200% 0}}
+@keyframes obsp{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.2)}}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;font-style:normal;font-size:var(--s);color:#ffe7b0;text-shadow:0 0 10px #ffd27acc;opacity:.15;animation:obtw var(--d) ease-in-out var(--t) infinite}
+@keyframes obtw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.95;transform:scale(1.1)}}
+.obg .ob{position:relative;color:var(--ink);border:0;box-shadow:0 20px 44px #0006;overflow:hidden}
+.obg .ob::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),#f6c453,#fff3d1,#3d8089,#f6c453);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:obrot 5s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes obrot{to{--a:360deg}}
+.obg .ob::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff99,transparent);transform:skewX(-18deg);animation:obgl 5.5s ease-in-out infinite;pointer-events:none}
+.obg .ob:nth-child(2)::after{animation-delay:1.4s}
+@keyframes obgl{0%,60%{left:-60%}100%{left:130%}}
+.obg .pill.ok{background:linear-gradient(90deg,#f6c453,#ffe3a0);color:#5a3b00;box-shadow:0 4px 14px #f6c45366}
+.obg .pill.ok svg circle{fill:#fff}.obg .pill.ok svg path{stroke:#b07a10}
+.obg .obf{background:#fff8ea;border-color:#f3dfb7;color:var(--ink)}
+.obg .obv{position:relative;overflow:hidden;background:linear-gradient(110deg,#f6c453,#ffdf8f 45%,#f2a531);color:#3a2600;box-shadow:0 18px 40px #f2a5314d;font-weight:600}
+.obg .obv b{color:#7a5208}
+.obg .obv::before{content:"✦ ✦ ✦";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:26px;letter-spacing:8px;color:#fff;text-shadow:0 0 14px #fff;animation:obsp 3s ease-in-out infinite}
+@media(max-width:600px){.obg .obv::before{position:static;display:block;transform:none;margin-bottom:6px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){.obg *,.obg *::before,.obg *::after{animation:none!important}.stars i{opacity:.5}}
+.ia2{background:var(--bg)}
+.ia2-box{position:relative;border-radius:22px;padding:clamp(22px,3vw,36px);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--teal),#8fd3c9,#f2a531,var(--teal)) border-box;border:2px solid transparent;box-shadow:0 18px 40px #0d171714}
+.ia2-h{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.ia2-ic{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--teal),#2c666e);box-shadow:0 10px 22px #3d808955;animation:iapl 3.5s ease-in-out infinite}
+@keyframes iapl{50%{transform:rotate(-6deg) scale(1.05)}}
+.ia2-h small{font:800 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.ia2-h h2{font-size:clamp(22px,2.6vw,28px);margin:2px 0 4px}.ia2-h p{margin:0;color:var(--mut)}
+.ia2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ia2-c{border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--teal) 7%,var(--card));border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.ia2-c:hover{transform:translateY(-4px);box-shadow:0 14px 28px #0d17171a}
+.ia2-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ia2-t b{font:800 20px Archivo,sans-serif}.ia2-t span{font-size:14px;color:var(--mut)}
+.ia2-ph{display:flex;gap:6px;margin:8px 0 10px}.ia2-ph span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--btn);color:#fff}
+.ia2-c ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}.ia2-c li{margin-bottom:4px}
+.ia2-us{background:linear-gradient(140deg,#fff6e3,#ffe9bf);border-color:#f1d8a4}
+.ia2-us .ia2-t b{color:#7a5208}.ia2-us ul{color:#5c4a2a}
+@media(max-width:900px){.ia2-g{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ia2-ic{animation:none}}
+.afv{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(18px,3vw,36px);align-items:center}
+.afv-v{position:relative;border-radius:18px;overflow:hidden;background:#e9eaea;box-shadow:0 30px 60px #0007}
+.afv-v video{display:block;width:100%;aspect-ratio:1280/802;background:#e9eaea}
+.afv-tag{pointer-events:none}
+.afv-l h3{color:#fff;font-size:21px;margin:0 0 12px}
+.afv-l ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.afv-l li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;color:#d6e3e0}
+.afv-l li b{color:#f2a531}
+.afv-l p{color:#a9c7c2;font-size:15px;margin:0}
+@media(max-width:860px){.afv{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -49,7 +324,7 @@ img{display:block;max-width:100%}
 .nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:8px 13px;border-radius:99px;color:#c3d3d0;min-height:44px;display:flex;align-items:center}
 .nav a:hover{color:#fff;background:#1d3434}
 .nav a[aria-current]{background:var(--mint);color:var(--deep)}
-@media(max-width:700px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:6px}.nav{margin:0 -10px;width:calc(100% + 20px)}}
+@media(max-width:700px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:6px}.nav{margin:0 -10px;width:calc(100% + 20px);min-width:0;flex:0 0 calc(100% + 20px)}.top{overflow-x:clip}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -71,6 +346,7 @@ img{display:block;max-width:100%}
 background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 62%),radial-gradient(60% 120% at 104% 112%,#0d1717 0 44%,#163036 52%,#5e8586 60%,transparent 70%),linear-gradient(115deg,#c8d6d4,#dbe3e1 55%,#cfd9d7)}
 .grad::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:multiply}
 .grad>*{position:relative;z-index:1}
+@media(max-width:700px){.grad{background:radial-gradient(80% 60% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 62%),radial-gradient(45% 35% at 108% 108%,#0d1717 0 44%,#163036 52%,#5e8586 60%,transparent 70%),linear-gradient(115deg,#c8d6d4,#dbe3e1 55%,#cfd9d7)}}
 .ph{padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(36px,5vw,64px)}
 .ph h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.035em}
 .ph .k{display:block;font:700 17px "Source Sans 3",sans-serif;color:var(--teal);letter-spacing:0;margin-bottom:12px}
@@ -80,13 +356,16 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
 <!-- ============ HOME ============ -->
 <style>
 .hero{min-height:min(78vh,720px);display:flex;align-items:flex-end;padding:clamp(28px,5vw,64px) max(5vw,16px)}
-.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero3d{height:min(56vh,460px);min-height:300px}
+.grad.hero{background-size:150% 150%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 60%}}
 .hero .sub{font:600 16px "Source Sans 3",sans-serif;color:#1d3333;margin-bottom:6px}
 .dva{font:900 clamp(120px,27vw,360px)/.8 Archivo,sans-serif;letter-spacing:-.06em;margin:0 0 0 -.04em;color:var(--deep)}
 .grp{font:500 clamp(18px,2vw,24px) Archivo,sans-serif;color:var(--teal);margin-top:14px}
 .hero .side{color:#d0dbd9;text-align:right;font-size:15px;max-width:260px;padding-bottom:10px}
 .hero .side b{display:block;font:800 22px Archivo,sans-serif;color:#fff}
-@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .side{text-align:left;color:var(--deep)}.hero .side b{color:var(--deep)}.hero{min-height:auto;padding-top:80px}}
+@media(max-width:720px){.hero3d{height:300px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .side{text-align:left;color:var(--deep)}.hero .side b{color:var(--deep)}.hero{min-height:auto;padding-top:80px}}
 .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:start}
 .intro .big{font:600 clamp(21px,2.3vw,28px)/1.38 "Source Sans 3",sans-serif;max-width:none}
 .prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -113,11 +392,11 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
   <div class="grad hero">
     <div class="wrap">
       <div>
-        <div class="sub">Conceção e Modelação 3D · Universidade de Aveiro</div>
+        <div class="sub">Conceção e Modelação 3D · Universidade de Aveiro · 2026/2027</div>
         <h1 class="dva">DVA</h1>
         <div class="grp">Grupo 8 · Diogo, Vera e Alexandra</div>
       </div>
-      <div class="side"><b>2026/2027</b>Mestrados em Design de Produto e em Engenharia Mecânica</div>
+      <div class="v3d clear hero3d" data-model="logo" data-mat="logo" data-nozoom aria-label="Símbolo da Universidade de Aveiro em 3D, a rodar"><div class="vs">A carregar o modelo 3D…</div><span class="vh">Arraste para rodar</span></div>
     </div>
   </div>
   <div class="band">
@@ -133,8 +412,8 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
       <h2>Descobre mais</h2>
       <div class="phases">
         <a class="pc" href="#fase-1"><div class="im"><img src="img/home-nerf.jpg" alt="Lançador Nerf azul e laranja numa superfície com sombra forte"></div><div class="tx"><h3>Fase 1 · Nerf</h3><span>Cerca de 40 peças, molas e fixações modeladas e montadas.</span><b class="go">Saber mais →</b></div></a>
-        <a class="pc" href="#fase-2"><div class="im"><img src="img/home-capacete.jpg" alt="Render de um capacete de mota numa bancada de cozinha"></div><div class="tx"><h3>Fase 2 · Capacetes</h3><span>Três capacetes: mota, obras e ciclismo, um por elemento do grupo.</span><b class="go">Saber mais →</b></div></a>
-        <a class="pc soon" href="#fase-3"><div class="im grad"><b>Fase 3</b></div><div class="tx"><h3>Fase 3</h3><span>Brevemente.</span><b class="go">Ver página →</b></div></a>
+        <a class="pc" href="#fase-2"><div class="im"><img src="img/home-capacetes-reais.jpg" alt="Os três capacetes reais: mota, obras e ciclismo"></div><div class="tx"><h3>Fase 2 · Capacetes</h3><span>Três capacetes: mota, obras e ciclismo, um por elemento do grupo.</span><b class="go">Saber mais →</b></div></a>
+        <a class="pc" href="#fase-3"><div class="im f3im"><img src="img/f3-carro.webp" alt="Carro de brinquedo cor de laranja com as portas abertas" loading="lazy"></div><div class="tx"><h3>Fase 3 · Carro de brinquedo</h3><span>Modelação e assembly de um carro de brinquedo.</span><b class="go">Ver página →</b></div></a>
       </div>
     </div>
   </div>
@@ -164,7 +443,7 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
     <article class="mem">
       <div class="pic"><img src="img/equipa-diogo.jpg" alt="Retrato de Diogo Castro"></div>
       <div class="bd"><h3>Diogo Castro</h3>
-        <ul><li><span>Licenciatura</span><span>Engenharia Mecânica, UA</span></li><li><span>Mestrado</span><span>Engenharia Mecânica</span></li><li><span>Idade</span><span>21 anos</span></li><li><span>Email</span><a href="mailto:diogocastro@ua.pt">diogocastro@ua.pt</a></li></ul>
+        <ul><li><span>Licenciatura</span><span>Engenharia Mecânica, UA</span></li><li><span>Mestrado</span><span>Engenharia Mecânica</span></li><li><span>Idade</span><span>22 anos</span></li><li><span>Email</span><a href="mailto:diogocastro@ua.pt">diogocastro@ua.pt</a></li></ul>
       </div>
     </article>
     <article class="mem">
@@ -176,7 +455,7 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
     <article class="mem">
       <div class="pic"><img src="img/equipa-alexandra.jpg" alt="Retrato de Alexandra Sousa"></div>
       <div class="bd"><h3>Alexandra Sousa</h3>
-        <ul><li><span>Licenciatura</span><span>Design, UA</span></li><li><span>Mestrado</span><span>Engenharia e Design de Produto</span></li><li><span>Idade</span><span>21 anos</span></li><li><span>Email</span><a href="mailto:Allsousa@ua.pt">Allsousa@ua.pt</a></li></ul>
+        <ul><li><span>Licenciatura</span><span>Design, UA</span></li><li><span>Mestrado</span><span>Engenharia e Design de Produto</span></li><li><span>Idade</span><span>22 anos</span></li><li><span>Email</span><a href="mailto:Allsousa@ua.pt">Allsousa@ua.pt</a></li></ul>
       </div>
     </article>
   </div></div>
@@ -228,10 +507,34 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
     <p>Nesta fase inicial, o foco foi definir a forma e a função através de esboços técnicos e prototipagem digital. O objetivo é fixar a estrutura base com precisão, garantindo que o design cumpre os requisitos ergonómicos e estéticos antes da modelação detalhada.</p>
   </div></div>
   <nav class="toc" aria-label="Secções da Fase 1"><div class="wrap">
-    <a href="#f1-esbocos">Esboços</a><a href="#f1-inventario">Inventário</a><a href="#f1-pecas">Peças</a><a href="#f1-desenhos">Desenhos técnicos</a><a href="#f1-assembly">Assemblies</a><a href="#f1-final">Nerf final</a><a href="#f1-dificuldades">Dificuldades</a><a href="#f1-conclusao">Conclusão</a>
+    <a href="#f1-3d">Nerf em 3D</a><a href="#f1-esbocos">Esboços</a><a href="#f1-inventario">Inventário</a><a href="#f1-pecas">Peças</a><a href="#f1-desenhos">Desenhos técnicos</a><a href="#f1-assembly">Assemblies</a><a href="#f1-final">Foto genérica</a><a href="#f1-dificuldades">Dificuldades</a><a href="#f1-conclusao">Conclusão</a>
   </div></nav>
 
-  <div class="band" id="f1-esbocos"><div class="wrap">
+  <style>
+  .m3{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,48px);align-items:center}
+  .m3 .v3d{height:min(62vh,520px)}
+  .m3 .facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  .m3 .facts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+  .m3 .facts li span:first-child{color:var(--mut)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+  @media(max-width:860px){.m3{grid-template-columns:minmax(0,1fr)}.m3 .v3d{height:380px}}
+  </style>
+  <div class="band" id="f1-3d"><div class="wrap m3">
+    <div>
+      <h2>A Nerf em 3D</h2>
+      <p class="mut" style="margin-top:14px">O assembly final da Nerf, exportado do SolidWorks. Arraste para rodar o modelo e use os botões para aproximar.</p>
+      <ul class="facts">
+        <li><span>Objeto</span><span>Lançador Nerf, desmontado e medido peça a peça</span></li>
+        <li><span>Componentes</span><span>40, entre peças plásticas, molas e fixações</span></li>
+        <li><span>Programa</span><span>SOLIDWORKS</span></li>
+      </ul>
+    </div>
+    <div class="v3d" data-model="models/nerf.js" data-mat="nerf" data-up="z" aria-label="Modelo 3D da Nerf montada"><div class="vs">A carregar o modelo 3D…</div><span class="vh">Arraste para rodar</span></div>
+  </div></div>
+
+  <div class="band" id="f1-esbocos" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>Esboços</h2><p>Medições e esboços à mão, antes da modelação.</p></div>
     <button class="zoom" data-g="f1a" data-full="img/f1-esbocos.jpg"><img src="img/f1-esbocos.jpg" alt="Esboços à mão de várias peças da Nerf, com cotas em centímetros e milímetros" loading="lazy"></button>
   </div></div>
@@ -272,7 +575,8 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
 
   <div class="band" id="f1-pecas" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>Peças</h2><p>As peças modeladas no SolidWorks. Clique numa para ampliar.</p></div>
-    <div class="parts" id="parts"></div>
+    <div class="car3d" data-from="parts" data-label="Peça" tabindex="0" aria-label="Carrossel das peças da Nerf"></div>
+    <div class="parts gridv" id="parts"></div>
   </div></div>
 
   <div class="band" id="f1-desenhos"><div class="wrap">
@@ -306,16 +610,16 @@ background:radial-gradient(70% 90% at 0% 0%,#5d968b 0%,#7eaaa2 30%,transparent 6
     </div>
   </div></div>
 
-  <div class="band" id="f1-assembly" style="padding-top:0"><div class="wrap">
-    <div class="head"><h2>Assemblies</h2><p>Os vídeos abrem num novo separador.</p></div>
+  <div class="band dark" id="f1-assembly"><div class="wrap">
+    <div class="head"><h2>Assemblies</h2><p>Clique num vídeo para o ver. Abre num novo separador.</p></div>
     <div class="vids">
-      <a class="vid" href="https://video.wixstatic.com/video/ae185d_1dfd55cb8e194e6a9c5204afa3fbc5d2/720p/mp4/file.mp4" target="_blank" rel="noopener"><img src="img/f1-video-1.jpg" alt="Imagem do primeiro vídeo: haste de armar e êmbolo a encaixar" loading="lazy"><span><i><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#0d1717"/></svg></i>Assembly 1 · 4 s</span></a>
-      <a class="vid" href="https://video.wixstatic.com/video/ae185d_3c3488299c554fc0977fa682609cfdf7/720p/mp4/file.mp4" target="_blank" rel="noopener"><img src="img/f1-video-2.jpg" alt="Imagem do segundo vídeo: montagem completa da Nerf" loading="lazy"><span><i><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#0d1717"/></svg></i>Montagem final · 1 min</span></a>
+      <a class="vid" href="https://video.wixstatic.com/video/ae185d_1dfd55cb8e194e6a9c5204afa3fbc5d2/720p/mp4/file.mp4" target="_blank" rel="noopener"><img src="img/f1-video-1.jpg" alt="Imagem do primeiro vídeo: haste de armar e êmbolo a encaixar" loading="lazy"><b class="pl" aria-hidden="true"><svg width="26" height="28" viewBox="0 0 13 15"><path d="M2 1l10 6.5L2 14z" fill="#0d1717"/></svg></b><span><i><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#0d1717"/></svg></i>Assembly 1 · 4 s</span></a>
+      <a class="vid" href="https://video.wixstatic.com/video/ae185d_3c3488299c554fc0977fa682609cfdf7/720p/mp4/file.mp4" target="_blank" rel="noopener"><img src="img/f1-video-2.jpg" alt="Imagem do segundo vídeo: montagem completa da Nerf" loading="lazy"><b class="pl" aria-hidden="true"><svg width="26" height="28" viewBox="0 0 13 15"><path d="M2 1l10 6.5L2 14z" fill="#0d1717"/></svg></b><span><i><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#0d1717"/></svg></i>Montagem final · 1 min</span></a>
     </div>
   </div></div>
 
-  <div class="band" id="f1-final" style="padding-top:0"><div class="wrap">
-    <div class="head"><h2>Nerf final</h2></div>
+  <div class="band" id="f1-final"><div class="wrap">
+    <div class="head"><h2>Foto genérica</h2></div>
     <button class="zoom" data-g="f1f" data-full="img/f1-nerf-final.jpg"><img src="img/f1-nerf-final.jpg" alt="Render da Nerf montada, com carcaça azul, tambor e haste laranja e pega cinzenta" loading="lazy"></button>
   </div></div>
 
@@ -469,8 +773,106 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
     </div>
   </div></div>
   <nav class="toc" aria-label="Secções da Fase 2"><div class="wrap">
-    <a href="#f2-pecas-galeria">Peças</a><a href="#f2-desenhos">Desenhos técnicos</a><a href="#f2-pecas">Assembly</a><a href="#f2-renders">Renders</a><a href="#f2-dificuldades">Dificuldades</a><a href="#f2-conclusao">Conclusão</a>
+    <a href="#f2-3d">Capacetes em 3D</a><a href="#f2-contexto">Contexto</a><a href="#f2-processo">Processo</a><a href="#f2-comparacao">Comparação</a><a href="#f2-tentativas">Tentativas</a><a href="#f2-pecas-galeria">Peças</a><a href="#f2-desenhos">Desenhos técnicos</a><a href="#f2-pecas">Assembly</a><a href="#f2-renders">Renders</a><a href="#f2-dificuldades">Dificuldades</a><a href="#f2-conclusao">Conclusão</a><a href="#f2-referencias">Referências</a><a href="#f2-equipa">Equipa</a>
   </div></nav>
+
+  <div class="band" id="f2-3d"><div class="wrap m3">
+    <div>
+      <h2>Os capacetes em 3D</h2>
+      <p class="mut" style="margin-top:14px">Os modelos finais dos três capacetes, exportados do SolidWorks. Escolha um capacete e arraste para o rodar.</p>
+      <div class="tabs" role="group" aria-label="Escolher capacete">
+        <button type="button" aria-pressed="true" data-model="models/mota.js" data-mat="black" data-who="Diogo">Mota</button>
+        <button type="button" aria-pressed="false" data-model="models/obras.js" data-mat="grey" data-who="Vera">Obras</button>
+        <button type="button" aria-pressed="false" data-model="models/ciclismo.js" data-mat="yellow" data-who="Alexandra">Ciclismo</button>
+      </div>
+      <ul class="facts"><li><span>Modelado por</span><span id="f2who">Diogo</span></li></ul>
+    </div>
+    <div class="v3d" id="f2v" data-model="models/mota.js" data-mat="black" data-edges aria-label="Modelo 3D do capacete selecionado"><div class="vs">A carregar o modelo 3D…</div><span class="vh">Arraste para rodar</span></div>
+  </div></div>
+
+
+  <div class="band" id="f2-contexto"><div class="wrap">
+    <div class="head"><h2>Contexto</h2><p>De onde vem esta fase e o que se pretendia treinar.</p></div>
+    <div class="ctx">
+      <div><b>Fase 0</b><h3>Contacto inicial com o SolidWorks</h3><p>Pouca experiência na utilização do programa.</p></div>
+      <div><b>Fase 1</b><h3>Peças convencionais</h3><p>Peças divididas pelo grupo e juntas num assembly final. A avaliação apontou dificuldades na organização das montagens.</p></div>
+      <div class="now"><b>Fase 2</b><h3>Modelação por superfícies</h3><p>Explorar as ferramentas de superfícies e fazer renders dos modelos.</p></div>
+    </div>
+    <h2 class="ideas-t">Exploração de ideias</h2>
+    <div class="ideas">
+      <button class="zoom" type="button" data-g="f2i" data-full="img/f2-ideias.jpg" data-cap="Exploração de ideias: brinquedo berbequim, aspirador manual e brinquedo secador"><img src="img/f2-ideias.jpg" alt="Três objetos considerados: um berbequim de brinquedo, um aspirador manual e um secador de brinquedo" loading="lazy"></button>
+      <div>
+        <p class="mut" style="margin-top:0">Antes dos capacetes, o grupo procurou objetos com superfícies curvas:</p>
+        <ul><li>um brinquedo berbequim;</li><li>um aspirador manual;</li><li>um brinquedo secador.</li></ul>
+        <h3 style="margin-top:22px">Porque passámos para os capacetes</h3>
+        <ul><li>Para ter menos assemblies, o grupo mudou a estratégia: cada elemento ficou com um objeto individual.</li><li>Para manter um tema comum, os três objetos passaram a ser tipos diferentes de capacete.</li></ul>
+      </div>
+    </div>
+    <div class="reals">
+      <figure><img src="img/f2-real-mota.jpg" alt="Capacete de mota real" loading="lazy"><figcaption><b>Capacete de mota</b>Diogo</figcaption></figure>
+      <figure><img src="img/f2-real-obras.jpg" alt="Capacete de obras real" loading="lazy"><figcaption><b>Capacete de obras</b>Vera</figcaption></figure>
+      <figure><img src="img/f2-real-ciclismo.jpg" alt="Capacete de ciclismo real" loading="lazy"><figcaption><b>Capacete de ciclismo</b>Alexandra</figcaption></figure>
+    </div>
+  </div></div>
+
+  <div class="band" id="f2-processo" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Processo de modelação</h2><p>Como cada capacete foi modelado. Escolha um capacete.</p></div>
+    <div class="ptabs" role="tablist" aria-label="Capacete">
+      <button role="tab" aria-selected="true" data-p="pm"><i style="background:#1c1e20"></i>Mota · Diogo</button>
+      <button role="tab" aria-selected="false" data-p="po"><i style="background:#d4d7d9;border:1px solid #999"></i>Obras · Vera</button>
+      <button role="tab" aria-selected="false" data-p="pc"><i style="background:#c6df1c"></i>Ciclismo · Alexandra</button>
+    </div>
+    <section class="pp on" id="pm" role="tabpanel">
+      <p class="lead2"><span><b>Referência:</b> Fletcher Aerospace, “Solidworks Helmet Modeling” (YouTube)</span><span><b>Abordagem:</b> superfícies</span></p>
+      <div class="steps3">
+        <article class="st"><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-1.jpg" data-cap="Pesquisa inicial"><img src="img/f2-mota-1.jpg" alt="Pesquisa inicial" loading="lazy"></button><div><small>01</small><h3>Pesquisa inicial</h3><p>Pesquisa de tutoriais e escolha de uma referência para orientar a modelação.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-2.jpg" data-cap="Adaptação da geometria"><img src="img/f2-mota-2.jpg" alt="Adaptação da geometria" loading="lazy"></button><div><small>02</small><h3>Adaptação da geometria</h3><p>A metodologia do tutorial foi adaptada às dimensões e características do capacete escolhido.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-3.jpg" data-cap="Ferramentas de modelação"><img src="img/f2-mota-3.jpg" alt="Ferramentas de modelação" loading="lazy"></button><div><small>03</small><h3>Ferramentas de modelação</h3><p>Uso predominante de ferramentas de superfícies e de operações complementares.</p></div></article>
+      </div>
+      <div class="pd"><h3>Pormenores do processo</h3><div class="strip"><figure><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-abertura.jpg" data-cap="Abertura central: faces interiores removidas com Offset Surface e Cut-Thicken"><img src="img/f2-mota-abertura.jpg" alt="Abertura central: faces interiores removidas com Offset Surface e Cut-Thicken" loading="lazy"></button><figcaption>Abertura central: faces interiores removidas com Offset Surface e Cut-Thicken</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-rebordo.jpg" data-cap="Rebordo: percurso projetado com Split Line e Sweep em cada percurso"><img src="img/f2-mota-rebordo.jpg" alt="Rebordo: percurso projetado com Split Line e Sweep em cada percurso" loading="lazy"></button><figcaption>Rebordo: percurso projetado com Split Line e Sweep em cada percurso</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pm" data-full="img/f2-mota-assembly.jpg" data-cap="Assembly semi-final"><img src="img/f2-mota-assembly.jpg" alt="Assembly semi-final" loading="lazy"></button><figcaption>Assembly semi-final</figcaption></figure></div></div>
+    </section>
+    <section class="pp" id="po" role="tabpanel">
+      <p class="lead2"><span><b>Referência:</b> tutoriais de capacetes</span><span><b>Abordagem:</b> superfícies, por partes</span></p>
+      <div class="steps3">
+        <article class="st"><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-2.jpg" data-cap="Estratégia"><img src="img/f2-obras-2.jpg" alt="Estratégia" loading="lazy"></button><div><small>01</small><h3>Estratégia</h3><p>O capacete foi dividido em partes. Cada parte foi modelada à parte e depois foram todas juntas.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-1.jpg" data-cap="Ferramentas"><img src="img/f2-obras-1.jpg" alt="Ferramentas" loading="lazy"></button><div><small>02</small><h3>Ferramentas</h3><p>Loft, Trim, Knit, Thicken, Sweep e Boundary Surface. As superfícies dão mais controlo sobre a curvatura e a continuidade de formas orgânicas.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-zebra.jpg" data-cap="Zebra Stripes"><img src="img/f2-obras-zebra.jpg" alt="Zebra Stripes" loading="lazy"></button><div><small>03</small><h3>Zebra Stripes</h3><p>Riscas contínuas indicam curvas bem ligadas. Foi assim que se verificaram as superfícies e se fizeram correções.</p></div></article>
+      </div>
+      <div class="pd"><h3>Pormenores do processo</h3><div class="strip"><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-3.jpg" data-cap="Parte do capacete modelada por superfícies"><img src="img/f2-obras-3.jpg" alt="Parte do capacete modelada por superfícies" loading="lazy"></button><figcaption>Parte do capacete modelada por superfícies</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-4.jpg" data-cap="Outra parte, antes de juntar"><img src="img/f2-obras-4.jpg" alt="Outra parte, antes de juntar" loading="lazy"></button><figcaption>Outra parte, antes de juntar</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-dif-1.jpg" data-cap="Dificuldades: ligação entre superfícies"><img src="img/f2-obras-dif-1.jpg" alt="Dificuldades: ligação entre superfícies" loading="lazy"></button><figcaption>Dificuldades: ligação entre superfícies</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-dif-2.jpg" data-cap="Dificuldades: forma geral do capacete"><img src="img/f2-obras-dif-2.jpg" alt="Dificuldades: forma geral do capacete" loading="lazy"></button><figcaption>Dificuldades: forma geral do capacete</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-dif-3.jpg" data-cap="Verificação da geometria (Check Entity)"><img src="img/f2-obras-dif-3.jpg" alt="Verificação da geometria (Check Entity)" loading="lazy"></button><figcaption>Verificação da geometria (Check Entity)</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-final-1.jpg" data-cap="Objeto final"><img src="img/f2-obras-final-1.jpg" alt="Objeto final" loading="lazy"></button><figcaption>Objeto final</figcaption></figure><figure><button class="zoom" type="button" data-g="f2po" data-full="img/f2-obras-final-2.jpg" data-cap="Objeto final com o logótipo"><img src="img/f2-obras-final-2.jpg" alt="Objeto final com o logótipo" loading="lazy"></button><figcaption>Objeto final com o logótipo</figcaption></figure></div></div>
+    </section>
+    <section class="pp" id="pc" role="tabpanel">
+      <p class="lead2"><span><b>Referência:</b> SolidWorks With Aryan Fallahi, “Fundamentals of 3D Sketching in SolidWorks” (YouTube)</span><span><b>Abordagem:</b> esboços 3D e superfícies</span></p>
+      <div class="steps3">
+        <article class="st"><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-1.jpg" data-cap="Pesquisa e referência"><img src="img/f2-cic-1.jpg" alt="Pesquisa e referência" loading="lazy"></button><div><small>01</small><h3>Pesquisa e referência</h3><p>Pesquisa de tutoriais e escolha de uma referência para orientar a modelação.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-2.jpg" data-cap="Planos e pontos de referência"><img src="img/f2-cic-2.jpg" alt="Planos e pontos de referência" loading="lazy"></button><div><small>02</small><h3>Planos e pontos de referência</h3><p>Esboços 3D com pontos e planos auxiliares para posicionar cada entrada de ar.</p></div></article>
+        <article class="st"><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-3.jpg" data-cap="Modelação das ventilações"><img src="img/f2-cic-3.jpg" alt="Modelação das ventilações" loading="lazy"></button><div><small>03</small><h3>Modelação das ventilações</h3><p>Superfícies para a calota base, costura com Knit, passagem a sólido com Thicken e cortes extrudidos em planos inclinados para as ventilações.</p></div></article>
+      </div>
+      <div class="pd"><h3>Pormenores do processo</h3><div class="strip"><figure><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-dif-1.jpg" data-cap="Calota exterior: curvatura e transições suaves"><img src="img/f2-cic-dif-1.jpg" alt="Calota exterior: curvatura e transições suaves" loading="lazy"></button><figcaption>Calota exterior: curvatura e transições suaves</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-dif-1b.jpg" data-cap="Secções da superfície exterior"><img src="img/f2-cic-dif-1b.jpg" alt="Secções da superfície exterior" loading="lazy"></button><figcaption>Secções da superfície exterior</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-dif-2.jpg" data-cap="Posicionamento das ventilações com pontos e planos"><img src="img/f2-cic-dif-2.jpg" alt="Posicionamento das ventilações com pontos e planos" loading="lazy"></button><figcaption>Posicionamento das ventilações com pontos e planos</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-dif-2b.jpg" data-cap="Corte de uma ventilação na zona mais curva"><img src="img/f2-cic-dif-2b.jpg" alt="Corte de uma ventilação na zona mais curva" loading="lazy"></button><figcaption>Corte de uma ventilação na zona mais curva</figcaption></figure><figure><button class="zoom" type="button" data-g="f2pc" data-full="img/f2-cic-dif-3.jpg" data-cap="Costura das superfícies e passagem a sólido"><img src="img/f2-cic-dif-3.jpg" alt="Costura das superfícies e passagem a sólido" loading="lazy"></button><figcaption>Costura das superfícies e passagem a sólido</figcaption></figure></div></div>
+    </section>
+  </div></div>
+
+  <div class="band" id="f2-comparacao" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Comparação das abordagens</h2><p>O que os três capacetes tiveram em comum e o que mudou de um para outro.</p></div>
+    <div class="scroll"><table class="cmp">
+      <thead><tr><th></th><th>Mota</th><th>Obras</th><th>Ciclismo</th></tr></thead>
+      <tbody>
+        <tr><th>Ponto de partida</th><td>Tutorial “Solidworks Helmet Modeling”</td><td>Tutoriais de capacetes</td><td>Tutorial de esboços 3D</td></tr>
+        <tr><th>Abordagem</th><td>Seguir a referência e adaptá-la às dimensões do capacete</td><td>Dividir o capacete em partes, modelar cada uma e juntar</td><td>Esboços 3D com pontos e planos para posicionar as ventilações</td></tr>
+        <tr><th>Ferramentas principais</th><td>Offset Surface, Cut-Thicken, Split Line, Sweep</td><td>Loft, Trim, Knit, Thicken, Sweep, Boundary Surface, Split Line</td><td>Esboço 3D, Loft, Knit, Thicken, Extrude Cut, fillets</td></tr>
+        <tr><th>Verificação</th><td>Não referida</td><td>Zebra Stripes e Check Entity</td><td>Fecho estanque da costura antes de passar a sólido</td></tr>
+        <tr><th>Maior dificuldade</th><td>Abertura central e rebordo</td><td>Desenho sobre a superfície curva e gravação de 1 mm</td><td>Continuidade da calota e posição das ventilações</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sim">
+      <div><h3>Semelhanças</h3><ul><li>Os três foram modelados por superfícies, que era o objetivo da fase.</li><li>Os três partiram de tutoriais como referência.</li><li>Em todos foi preciso converter superfícies em sólido (Thicken ou Cut-Thicken).</li></ul></div>
+      <div><h3>Diferenças</h3><ul><li>Mota: o trabalho concentrou-se em limpar e acabar a abertura central.</li><li>Obras: a forma foi construída por partes e verificada com Zebra Stripes.</li><li>Ciclismo: o esforço maior foi posicionar as ventilações no espaço com esboços 3D.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="f2-tentativas" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Tentativas</h2><p>Experiências feitas pelo grupo antes dos modelos finais.</p></div>
+    <div class="tgal"><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-1.jpg" data-cap="Tentativa 1"><img src="img/f2-tent-1.jpg" alt="Tentativa 1" loading="lazy"></button><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-2.jpg" data-cap="Tentativa 2"><img src="img/f2-tent-2.jpg" alt="Tentativa 2" loading="lazy"></button><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-3.jpg" data-cap="Tentativa 3"><img src="img/f2-tent-3.jpg" alt="Tentativa 3" loading="lazy"></button><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-4.jpg" data-cap="Tentativa 4"><img src="img/f2-tent-4.jpg" alt="Tentativa 4" loading="lazy"></button><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-5.jpg" data-cap="Tentativa 5"><img src="img/f2-tent-5.jpg" alt="Tentativa 5" loading="lazy"></button><button class="zoom" type="button" data-g="f2t" data-full="img/f2-tent-6.jpg" data-cap="Tentativa 6"><img src="img/f2-tent-6.jpg" alt="Tentativa 6" loading="lazy"></button></div>
+  </div></div>
 
   <style>
   .parts.named{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
@@ -480,7 +882,8 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
   </style>
   <div class="band" id="f2-pecas-galeria"><div class="wrap">
     <div class="head"><h2>Peças</h2><p>As peças que compõem o capacete de mota, modeladas no SolidWorks. Clique numa para ampliar.</p></div>
-    <div class="parts named">
+    <div class="car3d" data-from="parts2" tabindex="0" aria-label="Carrossel das peças do capacete de mota"></div>
+    <div class="parts named gridv" id="parts2">
       <figure class="pf"><button class="zoom" data-g="f2p" data-full="img/f2-peca-capacete.jpg" data-cap="Casco do capacete"><img src="img/f2-peca-capacete.jpg" alt="Casco do capacete, peça do capacete de mota modelada no SolidWorks" loading="lazy"></button><figcaption>Casco do capacete</figcaption></figure>
       <figure class="pf"><button class="zoom" data-g="f2p" data-full="img/f2-peca-visor.jpg" data-cap="Visor"><img src="img/f2-peca-visor.jpg" alt="Visor, peça do capacete de mota modelada no SolidWorks" loading="lazy"></button><figcaption>Visor</figcaption></figure>
       <figure class="pf"><button class="zoom" data-g="f2p" data-full="img/f2-peca-borda.jpg" data-cap="Borda"><img src="img/f2-peca-borda.jpg" alt="Borda, peça do capacete de mota modelada no SolidWorks" loading="lazy"></button><figcaption>Borda</figcaption></figure>
@@ -513,21 +916,25 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
   <div class="band dark" id="f2-pecas"><div class="wrap">
     <div class="head"><h2>Assembly</h2><p>Vista explodida do capacete de mota, com as peças separadas.</p></div>
     <a class="xp" href="https://video.wixstatic.com/video/580142_c6838db8c9274b3394d4557551e53739/720p/mp4/file.mp4" target="_blank" rel="noopener">
-      <img src="img/vista-explodida.jpg" alt="Vista explodida do capacete de mota: casco, viseira, botões e forro separados" loading="lazy">
+      <img src="img/vista-explodida.jpg" alt="Vista explodida do capacete de mota: casco, viseira, botões e forro separados" loading="lazy"><b class="pl" aria-hidden="true"><svg width="26" height="28" viewBox="0 0 13 15"><path d="M2 1l10 6.5L2 14z" fill="#0d1717"/></svg></b>
       <span><i><svg width="14" height="16" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1l11 6.5L1 14z" fill="#0d1717"/></svg></i>Ver o vídeo do assembly do capacete de mota</span>
     </a>
     <p class="mut" style="margin:12px 0 0;font-size:15px">Imagem retirada do vídeo do assembly. O vídeo abre num novo separador.</p>
   </div></div>
 
   <div class="band" id="f2-renders"><div class="wrap">
-    <div class="head"><h2>Renders</h2><p>Clique numa imagem para a ver em grande.</p></div>
-    <div class="gal">
-      <button class="zoom wide" data-g="f2r" data-full="img/render-cozinha.jpg"><img src="img/render-cozinha.jpg" alt="Capacete de mota numa bancada de mármore, numa cozinha com janelas para um pinhal" loading="lazy"><span class="lb-cap">Capacete de mota em ambiente de cozinha</span></button>
-      <button class="zoom" data-g="f2r" data-full="img/render-prateleira.jpg"><img src="img/render-prateleira.jpg" alt="Capacetes de mota e de obras numa prateleira de madeira presa a uma parede de betão" loading="lazy"><span class="lb-cap">Mota e obras na prateleira</span></button>
-      <button class="zoom" data-g="f2r" data-full="img/render-obras.jpg"><img src="img/gal-obras.jpg" alt="Capacete de obras branco com logótipo, pousado num pavimento de lajetas" loading="lazy"><span class="lb-cap">Capacete de obras</span></button>
-      <button class="zoom sq" data-g="f2r" data-full="img/render-mota.jpg"><img src="img/gal-mota.jpg" alt="Capacete de mota preto em estúdio" loading="lazy"><span class="lb-cap">Capacete de mota em estúdio</span></button>
-      <button class="zoom sq" data-g="f2r" data-full="img/render-ciclismo.jpg"><img src="img/gal-ciclismo.jpg" alt="Capacete de ciclismo amarelo em estúdio" loading="lazy"><span class="lb-cap">Capacete de ciclismo em estúdio</span></button>
+    <div class="head"><h2>Renders</h2><p>Passam sozinhos. Use as setas ou as miniaturas, e clique na imagem para a ver em grande.</p></div>
+    <div class="blend">
+      <button class="zoom" type="button" data-g="f2b" data-full="img/f2-blender.jpg" data-cap="O capacete de obras no Blender"><img src="img/f2-blender.jpg" alt="Ecrã do Blender com o capacete de obras numa cena de pavimento e paredes de betão" loading="lazy"></button>
+      <div><h3 style="font-size:22px">Feitos no Blender</h3><p class="mut" style="margin-top:10px">Os modelos criados no SolidWorks foram levados para o Blender, onde foram preparadas as cenas e feitos os renders. Na imagem, o capacete de obras numa das cenas, dentro do Blender.</p></div>
     </div>
+    <div class="sl" id="sl" data-caps='[["Capacete de mota na estrada", "Cena exterior ao pôr do sol"], ["Capacete de obras", "Pavimento de lajetas e parede de betão"], ["Capacete de ciclismo na cozinha", "Bancada de mármore com luz natural"], ["Ciclismo e obras na prateleira", "Prateleira de madeira numa parede de betão"], ["Capacete de mota numa cozinha", "Ambiente interior com luz das janelas"], ["Mota e obras na prateleira", "Primeira versão da cena da prateleira"], ["Capacete de mota em estúdio", "Fundo neutro de estúdio"], ["Capacete de ciclismo em estúdio", "Fundo neutro de estúdio"]]'>
+      <button class="sd on" type="button" data-g="f2r" data-full="img/f2-render-mota-estrada.jpg" data-cap="Capacete de mota na estrada"><img src="img/f2-render-mota-estrada.jpg" alt="Capacete de mota na estrada"></button><button class="sd" type="button" data-g="f2r" data-full="img/f2-render-obras2.jpg" data-cap="Capacete de obras"><img src="img/f2-render-obras2.jpg" alt="Capacete de obras" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/f2-render-cozinha-ciclismo.jpg" data-cap="Capacete de ciclismo na cozinha"><img src="img/f2-render-cozinha-ciclismo.jpg" alt="Capacete de ciclismo na cozinha" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/f2-render-prateleira2.jpg" data-cap="Ciclismo e obras na prateleira"><img src="img/f2-render-prateleira2.jpg" alt="Ciclismo e obras na prateleira" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/render-cozinha.jpg" data-cap="Capacete de mota numa cozinha"><img src="img/render-cozinha.jpg" alt="Capacete de mota numa cozinha" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/render-prateleira.jpg" data-cap="Mota e obras na prateleira"><img src="img/render-prateleira.jpg" alt="Mota e obras na prateleira" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/render-mota.jpg" data-cap="Capacete de mota em estúdio"><img src="img/gal-mota.jpg" alt="Capacete de mota em estúdio" loading="lazy"></button><button class="sd" type="button" data-g="f2r" data-full="img/render-ciclismo.jpg" data-cap="Capacete de ciclismo em estúdio"><img src="img/gal-ciclismo.jpg" alt="Capacete de ciclismo em estúdio" loading="lazy"></button>
+      <div class="bar"></div><span class="pg">1 / 8</span>
+      <div class="cap"><b>Capacete de mota na estrada</b><span>Cena exterior ao pôr do sol</span></div>
+      <button class="ar l" type="button" aria-label="Render anterior">‹</button><button class="ar r" type="button" aria-label="Render seguinte">›</button>
+    </div>
+    <div class="thumbs" id="slt"><button type="button" class="on" aria-label="Ver Capacete de mota na estrada"><img src="img/f2-render-mota-estrada.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Capacete de obras"><img src="img/f2-render-obras2.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Capacete de ciclismo na cozinha"><img src="img/f2-render-cozinha-ciclismo.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Ciclismo e obras na prateleira"><img src="img/f2-render-prateleira2.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Capacete de mota numa cozinha"><img src="img/render-cozinha.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Mota e obras na prateleira"><img src="img/render-prateleira.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Capacete de mota em estúdio"><img src="img/gal-mota.jpg" alt="" loading="lazy"></button><button type="button" class="" aria-label="Ver Capacete de ciclismo em estúdio"><img src="img/gal-ciclismo.jpg" alt="" loading="lazy"></button></div>
   </div></div>
 
   <div class="band difb" id="f2-dificuldades"><div class="wrap">
@@ -535,18 +942,18 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
     <div class="dcs three">
       <article class="dc">
         <div class="dc-h"><span class="dc-m pic"><img src="img/foto-mota.jpg" alt="Capacete de mota real" loading="lazy"></span><div><h3>Capacete de mota</h3><small>Diogo</small></div></div>
-        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Remover as faces interiores depois da abertura central e criar o rebordo.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>O Mirror nas aberturas superiores gerava superfícies indesejadas.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Definir as vistas dos desenhos técnicos com tantas superfícies.</span></li><li class="o"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#7a8b8a" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M6 9h6" stroke="#7a8b8a" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Por resolver</b>A rotação do visor e o deslocamento dos botões no assembly.</span></li></ul>
-        <div class="dc-t"><span>Mirror</span><span>Assembly</span></div>
+        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Depois do corte da abertura central, algumas faces interiores ficavam por remover.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Copiar essas superfícies, criar superfícies auxiliares com Offset Surface e aplicar Cut-Thicken a cada uma.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>O rebordo tinha de seguir a curvatura do capacete, por isso uma extrusão normal não servia.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Esboço num plano lateral, Split Line para projetar o percurso, Sweep em cada percurso e um plano no fim de cada um.</span></li><li class="o"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#7a8b8a" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M6 9h6" stroke="#7a8b8a" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Por resolver</b>A rotação do visor e o deslocamento dos botões no assembly.</span></li></ul>
+        <div class="dc-t"><span>Offset Surface</span><span>Cut-Thicken</span><span>Split Line</span><span>Sweep</span></div>
       </article>
       <article class="dc">
         <div class="dc-h"><span class="dc-m pic"><img src="img/foto-obras.jpg" alt="Capacete de obras real" loading="lazy"></span><div><h3>Capacete de obras</h3><small>Vera</small></div></div>
-        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Aplicar o desenho na superfície curva com a ferramenta Split Line.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Adaptar o desenho à curvatura da peça.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Fazer uma gravação de 1 mm de profundidade, sem erros geométricos.</span></li></ul>
-        <div class="dc-t"><span>Split Line</span><span>Superfícies curvas</span></div>
+        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Aplicar o desenho na superfície curva com a ferramenta Split Line.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Adaptar o desenho à curvatura da peça e fazer uma gravação de 1 mm sem erros geométricos.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Verificar a ligação entre superfícies com Zebra Stripes e Check Entity, e corrigir.</span></li></ul>
+        <div class="dc-t"><span>Split Line</span><span>Zebra Stripes</span><span>Superfícies</span></div>
       </article>
       <article class="dc">
         <div class="dc-h"><span class="dc-m pic"><img src="img/foto-ciclismo.jpg" alt="Capacete de ciclismo real" loading="lazy"></span><div><h3>Capacete de ciclismo</h3><small>Alexandra</small></div></div>
-        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Adaptar os sketches 3D às formas irregulares e guiá-los no Loft.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Superfícies interior e exterior unidas com Knit, convertidas em sólido e com fillets.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Encontrar os ângulos dos planos de corte para os canais de ventilação.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Canais feitos com Extrude Cut e fillets.</span></li></ul>
-        <div class="dc-t"><span>Loft</span><span>Knit</span><span>Extrude Cut</span></div>
+        <ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Definir a curvatura da calota exterior com transições suaves, sem vincos nem deformações.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Criar e orientar vários pontos em esboços 3D e planos inclinados para alinhar cada ventilação com a curvatura.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Desafio</b>Garantir o fecho estanque da costura (Knit) para passar a sólido sem erros.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Solução</b>Superfícies costuradas com Knit, passadas a sólido com Thicken, e ventilações com Extrude Cut em planos inclinados, seguidas de fillets.</span></li></ul>
+        <div class="dc-t"><span>Esboços 3D</span><span>Loft</span><span>Knit</span><span>Thicken</span><span>Extrude Cut</span></div>
       </article>
     </div>
   </div></div>
@@ -576,14 +983,412 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
       </article>
     </div>
   </div></div>
+
+  <div class="band" id="f2-referencias" style="padding-top:0"><div class="wrap">
+    <h2 style="margin-bottom:16px">Referências</h2>
+    <ol class="refs">
+      <li>Fletcher Aerospace (s.d.). <i>Solidworks Helmet Modeling</i> [Vídeo]. YouTube. <a href="https://youtu.be/XQo13lEwbNM" target="_blank" rel="noopener">https://youtu.be/XQo13lEwbNM</a></li>
+      <li>SolidWorks With Aryan Fallahi. <i>Fundamentals of 3D Sketching in SolidWorks</i> [Vídeo]. YouTube. <a href="https://www.youtube.com/channel/UCRmLnVaHsSAH0HkXfeoxG6w" target="_blank" rel="noopener">Canal no YouTube</a></li>
+    </ol>
+  </div></div>
+  <div class="band tend" id="f2-equipa"><div class="wrap">
+    <div class="tend-g">
+      <div class="tend-t">
+        <span class="k">Fim da Fase 2</span>
+        <h2>Nós e os nossos capacetes</h2>
+        <p>Cada elemento do grupo com o capacete que modelou. Três pessoas, três capacetes e uma fase concluída.</p>
+        <ul>
+          <li style="--d:1"><i style="background:#1c1e20"></i><span><b>Diogo</b> · capacete de mota</span></li>
+          <li style="--d:2"><i style="background:#f2f2ee"></i><span><b>Vera</b> · capacete de obras</span></li>
+          <li style="--d:3"><i style="background:#d4f000"></i><span><b>Alexandra</b> · capacete de ciclismo</span></li>
+        </ul>
+      </div>
+      <div class="tend-f">
+        <div class="tend-glow" aria-hidden="true"></div>
+        <button class="zoom tend-ph" type="button" data-g="f2eq" data-full="img/equipa-capacetes.jpg" data-cap="Diogo, Vera e Alexandra com os capacetes de mota, obras e ciclismo"><img src="img/equipa-capacetes.jpg" alt="Diogo com capacete de mota, Vera com capacete de obras e Alexandra com capacete de ciclismo" loading="lazy"></button>
+        <span class="tag" style="--d:1;left:6%;top:3%"><b>Diogo</b><em> · Mota</em></span>
+        <span class="tag" style="--d:2;left:40%;top:9%"><b>Vera</b><em> · Obras</em></span>
+        <span class="tag" style="--d:3;right:3%;top:12%"><b>Alexandra</b><em> · Ciclismo</em></span>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 <!-- ============ FASE 3 ============ -->
+<style>
+.f3hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.f3car{margin:0;position:relative;display:grid;place-items:center}
+.f3car img{width:min(100%,420px);height:auto;filter:drop-shadow(0 24px 30px #0006);animation:f3fl 6s ease-in-out infinite;position:relative;z-index:1}
+.f3car .sh{position:absolute;bottom:2%;width:60%;height:26px;background:radial-gradient(closest-side,#0007,transparent);animation:f3sh 6s ease-in-out infinite}
+@keyframes f3fl{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes f3sh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
+.f3stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.f3stats span{background:#ffffffc4;border:1px solid #ffffff;border-radius:12px;padding:10px 16px;display:grid;font-size:14px;color:var(--mut);box-shadow:0 8px 20px #0d171714}
+.f3stats b{font:900 30px/1 Archivo,sans-serif;color:var(--deep)}
+@media(max-width:760px){.f3hero .wrap{grid-template-columns:minmax(0,1fr)}.f3car img{width:min(78%,320px)}}
+.ctx.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){.ctx.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ctx.four{grid-template-columns:minmax(0,1fr)}}
+.idc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.idc article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 20px;transition:transform .3s,box-shadow .3s}
+.idc article:hover{transform:translateY(-6px);box-shadow:0 18px 36px #0d17171f}
+.idc .im{background:radial-gradient(80% 80% at 50% 40%,#fff,#e6eeec);border-radius:12px;height:220px;display:flex;gap:6px;padding:12px;margin-bottom:14px}
+.idc .im .zoom{flex:1;border:0;background:none;padding:0}
+.idc .im img{width:100%;height:100%;object-fit:contain}
+.idc small{font:800 13px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.idc h3{font-size:21px;margin:4px 0 6px}.idc p{margin:0;color:var(--mut);font-size:15px}
+.idc .pick{background:var(--btn);border-color:var(--btn);color:#fff}
+.idc .pick small{color:#bfe3dc}.idc .pick p{color:#dbeeea}.idc .pick h3{color:#fff}
+.idc .pick .im{background:radial-gradient(80% 80% at 50% 40%,#fff6e6,#f3dcb5)}
+@media(max-width:800px){.idc{grid-template-columns:minmax(0,1fr)}}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why div{border-left:4px solid var(--teal);background:var(--card);border-radius:0 14px 14px 0;padding:16px 18px}
+.why i{font:900 15px Archivo,sans-serif;font-style:normal;color:var(--teal)}
+.why h3{font-size:19px;margin:4px 0 6px}.why p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.inv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.inv>.zoom{border:0;padding:0;border-radius:16px;overflow:hidden}
+.inv>.zoom img{width:100%;display:block}
+.inv .big{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.inv .big b{font:900 clamp(64px,9vw,104px)/.9 Archivo,sans-serif;color:#fff}
+.inv .big span{font:700 22px Archivo,sans-serif;color:#fff}.inv .big small{font:400 15px "Source Sans 3",sans-serif;color:#a9c7c2}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;color:#e6f2f0}
+.bars li span{font-weight:700}.bars em{font:800 18px Archivo,sans-serif;font-style:normal;color:#fff}
+.bars i{grid-column:1/-1;height:10px;border-radius:99px;background:#ffffff1a;position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;width:calc(var(--v)/12*100%);border-radius:99px;background:linear-gradient(90deg,#5fb8ad,#f2a531);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.wrap.in .bars i::after,html:not(.js) .bars i::after{transform:scaleX(1)}
+.bars li:nth-child(2) i::after{transition-delay:.15s}.bars li:nth-child(3) i::after{transition-delay:.3s}.bars li:nth-child(4) i::after{transition-delay:.45s}
+.bars small{grid-column:1/-1;color:#a9c7c2;font-size:14px}
+@media(max-width:860px){.inv{grid-template-columns:minmax(0,1fr)}}
+.dvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dvs article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.dvs .zoom{border:0;padding:0;border-radius:0}
+.dvs .zoom img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .6s}
+.dvs .zoom:hover img{transform:scale(1.05)}
+.dvs article>div{padding:16px 18px 20px}
+.dvs small{font:800 13px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.dvs h3{font-size:21px;margin:4px 0 8px}.dvs p{margin:0;color:var(--mut);font-size:15px}
+.crit{max-width:none;margin:18px 0 0;padding:16px 20px;border-radius:14px;background:color-mix(in srgb,var(--teal) 12%,var(--card));font-size:16px}
+.crit b{display:block;margin-bottom:4px}
+@media(max-width:860px){.dvs{grid-template-columns:minmax(0,1fr)}}
+.f3who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin:6px 0 10px}
+.f3who .mut{margin:8px 0 0;max-width:62ch}
+.f3n{display:grid;text-align:center;background:var(--btn);color:#fff;border-radius:14px;padding:10px 18px}
+.f3n b{font:900 34px/1 Archivo,sans-serif}.f3n span{font-size:13px;color:#dbeeea}
+.f3h{font-size:20px;margin:26px 0 14px}
+.fds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fd{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fd-im{display:grid;gap:2px;background:#fff;border-bottom:1px solid var(--line)}
+.fd-im.n2{grid-template-columns:1fr 1fr}
+.fd-im .zoom{border:0;padding:0;border-radius:0;background:#fff}
+.fd-im img{width:100%;height:210px;object-fit:contain;display:block;padding:8px}
+.fd-tx{padding:16px 18px 20px}
+.fd-tx small{font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.fd-tx h3{font-size:20px;margin:4px 0 12px}
+.fd ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fd li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
+.fd li svg{margin-top:2px}.fd li b{display:block;font-size:14px}
+.fd .res{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:15px}
+.fd .res.ok{background:color-mix(in srgb,var(--teal) 14%,var(--card))}
+.fd .res.no{background:#f9e6e3;color:#7a241d}
+@media(max-width:800px){.fds{grid-template-columns:minmax(0,1fr)}}
+.rsm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rsm ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rsm li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.45}
+.rsm li i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo,sans-serif;font-style:normal;background:var(--teal);color:#fff}
+@media(max-width:760px){.rsm{grid-template-columns:minmax(0,1fr)}}
+.asm{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(18px,3vw,36px);align-items:center}
+.asm-v{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:#f2f4f5;box-shadow:0 30px 60px #0007}
+.asm-v img{width:100%;display:block;aspect-ratio:700/462;object-fit:contain}
+.live{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:#0d1717d9;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px}
+.live i{width:9px;height:9px;border-radius:50%;background:#f2a531;animation:f3bl 1.2s ease-in-out infinite}
+@keyframes f3bl{50%{opacity:.25}}
+.asm-l{display:grid;gap:10px}
+.asm-l>div{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;color:#d6e3e0}
+.asm-l>div::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.asm-l b{color:#fff}
+.asm-l figure{margin:8px 0 0;text-align:center}.asm-l figure img{width:100%;height:auto}
+.asm-l figcaption{font-size:14px;color:#a9c7c2}
+@media(max-width:860px){.asm{grid-template-columns:minmax(0,1fr)}}
+.road{position:relative;height:120px;margin:8px 0 18px;border-radius:16px;background:linear-gradient(#cfe0dd 0 55%,#3a4446 55%);overflow:hidden}
+.lane{position:absolute;left:0;right:0;top:77%;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);animation:f3ln 1s linear infinite}
+@keyframes f3ln{to{background-position:-68px 0}}
+.rcar{position:absolute;bottom:8px;height:82px;width:auto;left:2%;animation:f3dr 9s cubic-bezier(.45,0,.4,1) infinite}
+@keyframes f3dr{0%{left:-22%}70%,100%{left:calc(86% - 160px)}}
+.flag{position:absolute;right:3%;top:30px;bottom:10px;display:grid;place-items:center;width:64px;font:900 14px Archivo,sans-serif;color:#0d1717;background:repeating-conic-gradient(#fff 0 25%,#0d1717 0 50%) 0 0/16px 16px;border-radius:6px}
+.flag{color:transparent}
+.flag::after{content:"META";position:absolute;top:-2px;transform:translateY(-100%)}
+.road .flag::after{color:#0d1717;top:auto;bottom:100%}
+.todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:t}
+.todo li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative}
+.todo li i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 15px Archivo,sans-serif;font-style:normal;background:var(--deep);color:var(--mint);margin-bottom:10px}
+.todo h3{font-size:18px;margin-bottom:6px}.todo p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.todo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.todo{grid-template-columns:minmax(0,1fr)}.rcar{height:60px}}
+.tend-ph.wide img{aspect-ratio:16/9}
+@media (prefers-reduced-motion:reduce){.f3car img,.f3car .sh,.lane,.rcar,.live i{animation:none}.rcar{left:calc(86% - 160px)}}
+</style>
 <section class="view" id="fase-3">
-  <div class="grad ph" style="min-height:min(62vh,560px);display:flex;align-items:flex-end"><div class="wrap" style="width:100%">
-    <h1><span class="k">Fase 3</span>Brevemente</h1>
-    <p>Esta fase ainda está em curso. O trabalho será publicado aqui quando estiver pronto.</p>
-    <p style="margin-top:22px"><a class="btn" href="#fase-2">Ver a Fase 2</a></p>
+  <div class="grad ph f3hero"><div class="wrap">
+    <div>
+      <h1><span class="k">Fase 3 · Conjunto</span>Um carro de brinquedo</h1>
+      <p>Na última fase o grupo voltou a trabalhar num só objeto: um carro de brinquedo descapotável. As peças foram divididas pelos três e juntas com assemblies, com mais superfícies e, no fim, renders do conjunto.</p>
+      <div class="f3stats"><span><b data-n="33">33</b>peças</span><span><b data-n="38">38</b>fixações</span><span><b data-n="3">3</b>elementos</span></div>
+    </div>
+    <figure class="f3car"><img src="img/f3-carro.webp" alt="O carro de brinquedo cor de laranja com as portas abertas, bancos bege e corações vermelhos"><span class="sh" aria-hidden="true"></span></figure>
+  </div></div>
+  <nav class="toc" aria-label="Secções da Fase 3"><div class="wrap">
+    <a href="#f3-3d">Carro em 3D</a><a href="#f3-contexto">Contexto</a><a href="#f3-ideias">Ideias</a><a href="#f3-inventario">Inventário</a><a href="#f3-divisao">Divisão</a><a href="#f3-modelacao">Modelação</a><a href="#f3-ferramentas">Ferramentas</a><a href="#f3-resumo">Resumo</a><a href="#f3-assembly">Assembly</a><a href="#f3-sw-blender">SolidWorks vs Blender</a><a href="#f3-objetivos">Objetivos</a><a href="#f3-equipa">Equipa</a>
+  </div></nav>
+
+  <div class="band" id="f3-3d"><div class="wrap m3">
+    <div>
+      <h2>O carro em 3D</h2>
+      <p class="mut" style="margin-top:14px">A modelação final do carro, com as peças dos três montadas no SolidWorks. Arraste para rodar o modelo e use os botões para aproximar.</p>
+      <ul class="facts">
+        <li><span>Objeto</span><span>Carro de brinquedo descapotável</span></li>
+        <li><span>Peças modeladas</span><span>27: 15 da Alexandra, 9 do Diogo e 3 da Vera</span></li>
+        <li><span>Programa</span><span>SOLIDWORKS</span></li>
+      </ul>
+    </div>
+    <div class="v3d" data-model="models/carro.js" data-mat="dark" data-up="z" data-edges aria-label="Modelo 3D do carro de brinquedo montado"><div class="vs">A carregar o modelo 3D…</div><span class="vh">Arraste para rodar</span></div>
+  </div></div>
+
+  <div class="band" id="f3-contexto"><div class="wrap">
+    <div class="head"><h2>Contexto</h2><p>O caminho até ao carro e o que se quis treinar nesta fase.</p></div>
+    <div class="ctx four">
+      <div><b>Fase 0</b><h3>Contacto inicial com o SolidWorks</h3><p>Pouca experiência na utilização do programa.</p></div>
+      <div><b>Fase 1</b><h3>Uma Nerf</h3><p>Peças divididas pelos três e juntas com assemblies. Pouco aproveitamento nessa parte.</p></div>
+      <div><b>Fase 2</b><h3>Três capacetes</h3><p>Um por elemento: mota, bicicleta e obras. Treino de superfícies e primeiros renders.</p></div>
+      <div class="now"><b>Fase 3 · Agora</b><h3>Um carro de brinquedo</h3><p>Peças divididas pelos três e juntas com assemblies, com mais superfícies e renders.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="f3-ideias" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Exploração de ideias</h2><p>Antes do carro, o grupo pensou noutros objetos.</p></div>
+    <div class="idc">
+      <article><div class="im"><button class="zoom" type="button" data-g="f3i" data-full="img/f3-ideia-cafe.webp" data-cap="Máquina de café de cápsulas"><img src="img/f3-ideia-cafe.webp" alt="Máquina de café de cápsulas" loading="lazy"></button></div><small>Ideia inicial</small><h3>Máquina de café</h3><p>A primeira proposta que pensámos.</p></article>
+      <article><div class="im two"><button class="zoom" type="button" data-g="f3i" data-full="img/f3-ideia-suporte.webp" data-cap="Suporte de telemóvel para carro"><img src="img/f3-ideia-suporte.webp" alt="Suporte de telemóvel para carro" loading="lazy"></button><button class="zoom" type="button" data-g="f3i" data-full="img/f3-ideia-tripe.webp" data-cap="Tripé"><img src="img/f3-ideia-tripe.webp" alt="Tripé" loading="lazy"></button></div><small>Alternativa</small><h3>Suporte e tripé</h3><p>Um suporte de telemóvel para carro e um tripé.</p></article>
+      <article class="pick"><div class="im"><button class="zoom" type="button" data-g="f3i" data-full="img/f3-carro.webp" data-cap="Carro de brinquedo"><img src="img/f3-carro.webp" alt="Carro de brinquedo" loading="lazy"></button></div><small>Escolhido</small><h3>Carro de brinquedo</h3><p>Surgiu quando procurámos o que tínhamos em casa.</p></article>
+    </div>
+    <h2 class="ideas-t">Porque o carro</h2>
+    <div class="why">
+      <div><i>1</i><h3>Muitas peças diferentes</h3><p>Bom para treinar os assemblies, o ponto fraco das fases anteriores.</p></div>
+      <div><i>2</i><h3>Carroçaria com superfícies</h3><p>Continua o treino de superfícies da Fase 2.</p></div>
+      <div><i>3</i><h3>Um bom objeto para mostrar</h3><p>Pronto para os renders do conjunto final.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band dark" id="f3-inventario"><div class="wrap">
+    <div class="head"><h2>Inventário: todas as peças do carro</h2><p>O carro foi desmontado e as peças contadas antes de dividir o trabalho.</p></div>
+    <div class="inv">
+      <button class="zoom" type="button" data-g="f3inv" data-full="img/f3-inventario.jpg" data-cap="Todas as peças do carro desmontado: parafusos, rodas, bancos, tablier, portas, carcaça e base"><img src="img/f3-inventario.jpg" alt="Todas as peças do carro desmontado: parafusos, rodas, bancos, tablier, portas, carcaça e base" loading="lazy"></button>
+      <div>
+        <div class="big"><b data-n="33">33</b><span>peças<br><small>e 38 fixações: 36 parafusos e 2 pinos</small></span></div>
+        <ul class="bars">
+          <li style="--v:12"><span>Carroçaria e exterior</span><em>12</em><i></i><small>Carcaça, portas, mala, para-choques, grelha, asa, espelho, faróis, para-brisas e moldura</small></li>
+          <li style="--v:10"><span>Interior</span><em>10</em><i></i><small>Tablier, volante, encostos, assentos, banco traseiro e painéis interiores</small></li>
+          <li style="--v:5"><span>Base e rodas</span><em>5</em><i></i><small>Base do carro e 4 rodas</small></li>
+          <li style="--v:6"><span>Pequenas peças</span><em>6</em><i></i><small>Peças pretas de fixação, escape, dobradiça e tampão metálicos</small></li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band" id="f3-divisao"><div class="wrap">
+    <div class="head"><h2>Divisão por elementos</h2><p>Cada elemento ficou com um grupo de peças do carro real.</p></div>
+    <div class="dvs">
+      <article><button class="zoom" type="button" data-g="f3div" data-full="img/f3-div-alexandra.jpg" data-cap="Peças da Alexandra: carroçaria, painéis das portas, porta, para-choques, grelha, mala, farol e espelho"><img src="img/f3-div-alexandra.jpg" alt="Peças da Alexandra: carroçaria, painéis das portas, porta, para-choques, grelha, mala, farol e espelho" loading="lazy"></button><div><small>Alexandra</small><h3>Carroçaria</h3><p>Carcaça, portas, mala, pino, painel da porta, grelha frontal, tampão da roda, suporte preto, farol, painel interior, dobradiça, moldura do para-brisas, para-brisas, para-choques, espelho retrovisor e luz traseira.</p></div></article>
+      <article><button class="zoom" type="button" data-g="f3div" data-full="img/f3-div-diogo.jpg" data-cap="Peças do Diogo: tablier, volante, roda, assento e encosto do banco, escape e peças pretas"><img src="img/f3-div-diogo.jpg" alt="Peças do Diogo: tablier, volante, roda, assento e encosto do banco, escape e peças pretas" loading="lazy"></button><div><small>Diogo</small><h3>Interior e acessórios</h3><p>Tablier, volante, roda, peça preta com dois furos, peça preta com dois pinos, asa, encosto do banco, assento do banco e escape.</p></div></article>
+      <article><button class="zoom" type="button" data-g="f3div" data-full="img/f3-div-vera.jpg" data-cap="Peças da Vera: a base preta do carro com o banco bege e as peças pequenas do espelho"><img src="img/f3-div-vera.jpg" alt="Peças da Vera: a base preta do carro com o banco bege e as peças pequenas do espelho" loading="lazy"></button><div><small>Vera</small><h3>Base</h3><p>Base do carro, suporte do espelho e tampa oval.</p></div></article>
+    </div>
+    <p class="crit"><b>Critério da divisão</b>A Alexandra ficou com a carcaça e com todas as peças que dependiam dela. A Vera ficou com a base do carro e mais duas peças. O Diogo ficou com as restantes.</p>
+  </div></div>
+
+  <div class="band" id="f3-modelacao" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Modelação</h2><p>As peças de cada elemento, as dificuldades e o que foi feito para as resolver. Escolha um elemento.</p></div>
+    <div class="ptabs" role="tablist" aria-label="Elemento">
+      <button role="tab" aria-selected="true" data-p="f3pa"><i style="background:#f2a531"></i>Alexandra · carroçaria</button>
+      <button role="tab" aria-selected="false" data-p="f3pd"><i style="background:#f1e9bd;border:1px solid #bbb"></i>Diogo · interior</button>
+      <button role="tab" aria-selected="false" data-p="f3pv"><i style="background:#9aa0a6"></i>Vera · base</button>
+    </div>
+    <section class="pp on" id="f3pa" role="tabpanel">
+      <div class="f3who"><div><p class="lead2"><span><b>Abordagem:</b> sobretudo ferramentas de sólidos</span></p><p class="mut">A carcaça é a peça principal. Dela dependem outras peças, como os espelhos, a mala, as aberturas da frente e de trás, as luzes e o para-brisas.</p></div><div class="f3n"><b>15</b><span>peças modeladas</span></div></div>
+      <h3 class="f3h">As peças</h3>
+      <div class="car3d" data-from="f3ga" tabindex="0" aria-label="Carrossel das peças de Alexandra"></div>
+      <div class="parts named gridv" id="f3ga"><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-carcaca.jpg" data-cap="Carcaça"><img src="img/f3-peca-a-carcaca.jpg" alt="Carcaça, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Carcaça</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-porta.jpg" data-cap="Porta"><img src="img/f3-peca-a-porta.jpg" alt="Porta, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Porta</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-pino.jpg" data-cap="Pino"><img src="img/f3-peca-a-pino.jpg" alt="Pino, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Pino</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-painel-da-porta.jpg" data-cap="Painel da porta"><img src="img/f3-peca-a-painel-da-porta.jpg" alt="Painel da porta, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Painel da porta</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-grelha-frontal.jpg" data-cap="Grelha frontal"><img src="img/f3-peca-a-grelha-frontal.jpg" alt="Grelha frontal, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Grelha frontal</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-tampao-da-roda.jpg" data-cap="Tampão da roda"><img src="img/f3-peca-a-tampao-da-roda.jpg" alt="Tampão da roda, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Tampão da roda</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-suporte-preto.jpg" data-cap="Suporte preto"><img src="img/f3-peca-a-suporte-preto.jpg" alt="Suporte preto, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Suporte preto</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-farol.jpg" data-cap="Farol"><img src="img/f3-peca-a-farol.jpg" alt="Farol, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Farol</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-painel-interior.jpg" data-cap="Painel interior"><img src="img/f3-peca-a-painel-interior.jpg" alt="Painel interior, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Painel interior</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-dobradica.jpg" data-cap="Dobradiça"><img src="img/f3-peca-a-dobradica.jpg" alt="Dobradiça, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Dobradiça</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-moldura-do-para-brisas.jpg" data-cap="Moldura do para-brisas"><img src="img/f3-peca-a-moldura-do-para-brisas.jpg" alt="Moldura do para-brisas, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Moldura do para-brisas</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-para-brisas.jpg" data-cap="Para-brisas"><img src="img/f3-peca-a-para-brisas.jpg" alt="Para-brisas, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Para-brisas</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-luz-traseira.jpg" data-cap="Luz traseira"><img src="img/f3-peca-a-luz-traseira.jpg" alt="Luz traseira, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Luz traseira</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-para-choques.jpg" data-cap="Para-choques"><img src="img/f3-peca-a-para-choques.jpg" alt="Para-choques, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Para-choques</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pa" data-full="img/f3-peca-a-espelho-retrovisor.jpg" data-cap="Espelho retrovisor"><img src="img/f3-peca-a-espelho-retrovisor.jpg" alt="Espelho retrovisor, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Espelho retrovisor</figcaption></figure></div>
+      <h3 class="f3h">Dificuldades e estratégia de modelação</h3>
+      <div class="fds"><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3da" data-full="img/f3-a-moldura.jpg" data-cap="Três vistas da moldura do para-brisas, do aro curvo à moldura final"><img src="img/f3-a-moldura.jpg" alt="Três vistas da moldura do para-brisas, do aro curvo à moldura final" loading="lazy"></button></div><div class="fd-tx"><small>Moldura e carcaça</small><h3>Moldura do para-brisas</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Dupla curvatura sem desfasamentos face ao aro, com tangência nas transições e encaixe no contorno da carcaça.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Usar arestas e perfis da carcaça como referência, construir a curvatura com superfícies suaves antes de dar espessura e testar o encaixe no assembly.</span></li></ul></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3da" data-full="img/f3-a-carcaca.jpg" data-cap="Boss-Extrude a ser combinado com a carcaça e a frente já combinada"><img src="img/f3-a-carcaca.jpg" alt="Boss-Extrude a ser combinado com a carcaça e a frente já combinada" loading="lazy"></button></div><div class="fd-tx"><small>Moldura e carcaça</small><h3>Carcaça</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Muitas transições curvas na carcaça.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Boss-Extrude, Shell, Combine e Fillet, com vários planos auxiliares.</span></li></ul></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3da" data-full="img/f3-a-mala.jpg" data-cap="A tampa da mala aberta na traseira da carcaça"><img src="img/f3-a-mala.jpg" alt="A tampa da mala aberta na traseira da carcaça" loading="lazy"></button></div><div class="fd-tx"><small>Assembly</small><h3>Assembly da mala</h3><ul><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Relação LimitAngle para abrir a mala e limitar a abertura, com relações de concentricidade e coincidência.</span></li></ul><p class="res ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Componentes posicionados corretamente.</span></p></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3da" data-full="img/f3-a-assembly.jpg" data-cap="Assembly da carroçaria com a porta aberta, a mala levantada e o interior à vista"><img src="img/f3-a-assembly.jpg" alt="Assembly da carroçaria com a porta aberta, a mala levantada e o interior à vista" loading="lazy"></button></div><div class="fd-tx"><small>Assembly</small><h3>Assembly da carroçaria</h3><ul><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>A carcaça montada com a porta, a mala e as peças do interior.</span></li></ul></div></article></div>
+    </section>
+
+    <section class="pp" id="f3pd" role="tabpanel">
+      <div class="f3who"><div><p class="lead2"><span><b>Abordagem:</b> sobretudo ferramentas de superfícies</span></p><p class="mut">Algumas superfícies foram muito complexas de modelar, sobretudo o tablier.</p></div><div class="f3n"><b>9</b><span>peças modeladas</span></div></div>
+      <h3 class="f3h">As peças</h3>
+      <div class="car3d" data-from="f3gd" tabindex="0" aria-label="Carrossel das peças de Diogo"></div>
+      <div class="parts named gridv" id="f3gd"><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-volante.jpg" data-cap="Volante"><img src="img/f3-peca-d-volante.jpg" alt="Volante, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Volante</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-roda.jpg" data-cap="Roda"><img src="img/f3-peca-d-roda.jpg" alt="Roda, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Roda</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-peca-preta-com-dois-furos.jpg" data-cap="Peça preta com dois furos"><img src="img/f3-peca-d-peca-preta-com-dois-furos.jpg" alt="Peça preta com dois furos, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Peça preta com dois furos</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-peca-preta-com-dois-pinos.jpg" data-cap="Peça preta com dois pinos"><img src="img/f3-peca-d-peca-preta-com-dois-pinos.jpg" alt="Peça preta com dois pinos, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Peça preta com dois pinos</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-tablier.jpg" data-cap="Tablier"><img src="img/f3-peca-d-tablier.jpg" alt="Tablier, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Tablier</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-escape.jpg" data-cap="Escape"><img src="img/f3-peca-d-escape.jpg" alt="Escape, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Escape</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-encosto-do-banco.jpg" data-cap="Encosto do banco"><img src="img/f3-peca-d-encosto-do-banco.jpg" alt="Encosto do banco, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Encosto do banco</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-assento-do-banco.jpg" data-cap="Assento do banco"><img src="img/f3-peca-d-assento-do-banco.jpg" alt="Assento do banco, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Assento do banco</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pd" data-full="img/f3-peca-d-asa.jpg" data-cap="Asa"><img src="img/f3-peca-d-asa.jpg" alt="Asa, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Asa</figcaption></figure></div>
+      <h3 class="f3h">Dificuldades e estratégia de modelação</h3>
+      <div class="fds"><article class="fd"><div class="fd-im n2"><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-tablier-ac.jpg" data-cap="O tablier, com a consola do ar condicionado e o encaixe do volante"><img src="img/f3-d-tablier-ac.jpg" alt="O tablier, com a consola do ar condicionado e o encaixe do volante" loading="lazy"></button><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-tablier-sketch.jpg" data-cap="Sketch oval de uma saída de ar ao lado do porta-luvas"><img src="img/f3-d-tablier-sketch.jpg" alt="Sketch oval de uma saída de ar ao lado do porta-luvas" loading="lazy"></button></div><div class="fd-tx"><small>Muitas geometrias diferentes</small><h3>Tablier</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Geometrias variadas e complexas na mesma peça.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Começar pela base, a parte mais simples, e fazer uma geometria de cada vez.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>A parte do ar condicionado</b>Com Loft Surface não se conseguia a forma desejada.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Com a ajuda do professor: plano a 15°, Extrude e corte da sobra.</span></li></ul><p class="res ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ficou com o formato pretendido. Também custou o encaixe do volante, feito em duas partes. Funções novas: Dome, Surface Plane e Combine.</span></p></div></article><article class="fd"><div class="fd-im n2"><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-assento-1.jpg" data-cap="Lateral do assento irregular, feita com o Boundary Surface inicial"><img src="img/f3-d-assento-1.jpg" alt="Lateral do assento irregular, feita com o Boundary Surface inicial" loading="lazy"></button><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-assento-2.jpg" data-cap="Lateral do assento cortada a direito, já com o shell"><img src="img/f3-d-assento-2.jpg" alt="Lateral do assento cortada a direito, já com o shell" loading="lazy"></button></div><div class="fd-tx"><small>As laterais e o shell</small><h3>Assento do banco</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Laterais irregulares e shell com erro acima de 0,25 mm.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Cortar de lado para as laterais ficarem retas e só depois aplicar o shell.</span></li></ul></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-assento-sup.jpg" data-cap="As superfícies do assento do banco"><img src="img/f3-d-assento-sup.jpg" alt="As superfícies do assento do banco" loading="lazy"></button></div><div class="fd-tx"><small>Assento do banco</small><h3>Fechar a superfície do assento</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Feito de uma só vez, o Filled Surface ficava reto, sem rebaixo.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Separar a superfície e fazer o Filled Surface por partes.</span></li></ul></div></article><article class="fd"><div class="fd-im n2"><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-asa-v.jpg" data-cap="A asa, com o V curvo na ponta e as cotas R1,00 e 6,50"><img src="img/f3-d-asa-v.jpg" alt="A asa, com o V curvo na ponta e as cotas R1,00 e 6,50" loading="lazy"></button><button class="zoom" type="button" data-g="f3dd" data-full="img/f3-d-asa-shell.jpg" data-cap="A asa vista de cima, já oca depois do shell"><img src="img/f3-d-asa-shell.jpg" alt="A asa vista de cima, já oca depois do shell" loading="lazy"></button></div><div class="fd-tx"><small>O V curvo e o shell</small><h3>Asa</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>O V curvo na ponta</b>Cortado com Extrude, o V não ficava certo.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Boundary Surface entre o V e a curva de cima, e depois Surface Cut.</span></li><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>O shell das faces de cima</b>O shell não seguia a curva e deixava material a mais.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Split Line, cortar por partes e só depois aplicar o shell.</span></li></ul><p class="res ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>O V ficou para dentro.</span></p></div></article></div>
+    </section>
+
+    <section class="pp" id="f3pv" role="tabpanel">
+      <div class="f3who"><div><p class="lead2"><span><b>Abordagem:</b> superfícies e o comando Mirror</span></p><p class="mut">Poucas peças, mas com muito detalhe. O Mirror foi usado para repetir a geometria de um lado para o outro.</p></div><div class="f3n"><b>3</b><span>peças modeladas</span></div></div>
+      <h3 class="f3h">As peças</h3>
+      <div class="car3d" data-from="f3gv" tabindex="0" aria-label="Carrossel das peças de Vera"></div>
+      <div class="parts named gridv" id="f3gv"><figure class="pf"><button class="zoom" data-g="f3pv" data-full="img/f3-peca-v-tampa-oval.jpg" data-cap="Tampa oval"><img src="img/f3-peca-v-tampa-oval.jpg" alt="Tampa oval, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Tampa oval</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pv" data-full="img/f3-peca-v-suporte-do-espelho.jpg" data-cap="Suporte do espelho"><img src="img/f3-peca-v-suporte-do-espelho.jpg" alt="Suporte do espelho, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Suporte do espelho</figcaption></figure><figure class="pf"><button class="zoom" data-g="f3pv" data-full="img/f3-peca-v-base-do-carro.jpg" data-cap="Base do carro"><img src="img/f3-peca-v-base-do-carro.jpg" alt="Base do carro, peça do carro modelada no SolidWorks" loading="lazy"></button><figcaption>Base do carro</figcaption></figure></div>
+      <h3 class="f3h">Dificuldades e estratégia de modelação</h3>
+      <div class="fds"><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3dv" data-full="img/f3-v-freeform.jpg" data-cap="A ferramenta Forma Livre e o suporte do espelho já modelado"><img src="img/f3-v-freeform.jpg" alt="A ferramenta Forma Livre e o suporte do espelho já modelado" loading="lazy"></button></div><div class="fd-tx"><small>Superfícies irregulares</small><h3>Suporte do espelho</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Geometria irregular, com um aspeto deformado e não uniforme.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Ferramenta Forma Livre (Freeform) para criar essa geometria.</span></li></ul></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3dv" data-full="img/f3-v-banco.jpg" data-cap="Boundary Surface aplicado ao banco da base"><img src="img/f3-v-banco.jpg" alt="Boundary Surface aplicado ao banco da base" loading="lazy"></button></div><div class="fd-tx"><small>Superfícies irregulares</small><h3>Banco da base</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Geometria irregular do banco.</span></li><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Boundary Surface.</span></li></ul><p class="res ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Superfícies suaves e contínuas.</span></p></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3dv" data-full="img/f3-v-assembly.jpg" data-cap="Vista de lado do assembly, com a base e as peças laterais"><img src="img/f3-v-assembly.jpg" alt="Vista de lado do assembly, com a base e as peças laterais" loading="lazy"></button></div><div class="fd-tx"><small>Ajuste de componentes</small><h3>Assembly principal</h3><ul><li class="d"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><span><b>Dificuldade</b>Diferença grande nos comprimentos das peças.</span></li></ul><p class="res no"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f3d3cf"/><path d="M6.2 6.2l5.6 5.6M11.8 6.2l-5.6 5.6" stroke="#a3332a" stroke-width="2" stroke-linecap="round"/></svg><span>Não houve encaixe correto entre a base do carro e as peças laterais.</span></p></div></article><article class="fd"><div class="fd-im n1"><button class="zoom" type="button" data-g="f3dv" data-full="img/f3-v-hinge.jpg" data-cap="Relação Hinge entre a roda e a base"><img src="img/f3-v-hinge.jpg" alt="Relação Hinge entre a roda e a base" loading="lazy"></button></div><div class="fd-tx"><small>Relações mecânicas</small><h3>Assembly da roda</h3><ul><li class="s"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Estratégia</b>Relação Hinge para a roda rodar, com relações de concentricidade e coincidência.</span></li></ul><p class="res ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Componentes posicionados corretamente.</span></p></div></article></div>
+    </section>
+
+  </div></div>
+
+  <div class="band" id="f3-ferramentas"><div class="wrap">
+    <div class="head"><h2>Ferramentas que explorámos</h2><p>Muitas destas ferramentas eram novas para nós. Aprendemo-las e usámo-las pela primeira vez neste projeto.</p></div>
+    <p class="ftl">Em várias peças juntámos modelação de sólidos e de superfícies. Foi assim que conseguimos fazer geometrias mais complexas e chegar ao resultado pretendido.</p>
+    <div class="ftg">
+      <article style="--d:0"><span class="ft-k">Sólidos</span><h3>Dome</h3><p>Para criar formas abauladas.</p></article>
+      <article style="--d:1"><span class="ft-k">Sólidos</span><h3>Combine</h3><p>Para juntar corpos sólidos por união, subtração ou interseção.</p></article>
+      <article style="--d:2"><span class="ft-k">Superfícies</span><h3>Split Line</h3><p>Para delimitar e dividir zonas específicas das superfícies.</p></article>
+      <article style="--d:3"><span class="ft-k">Superfícies</span><h3>Freeform <small>(Forma Livre)</small></h3><p>Para manipular superfícies e criar geometrias irregulares, com mais liberdade na forma.</p></article>
+      <article class="star" style="--d:4"><span class="ft-k">A mais usada</span><h3>Boundary Surface <small>(Superfície Limite)</small></h3><p>Para criar superfícies suaves e contínuas, com transições harmoniosas entre perfis e geometrias diferentes.</p></article>
+    </div>
+    <div class="ftc"><b>O que ganhámos</b><p>Estas ferramentas ajudaram-nos a ultrapassar limites dos métodos que já conhecíamos e a experimentar outras abordagens. Ganhámos competências em várias técnicas de modelação 3D e descobrimos funcionalidades do SolidWorks que não conhecíamos.</p></div>
+  </div></div>
+
+  <div class="band difb" id="f3-resumo"><div class="wrap">
+    <div class="dhead"><div><h2>Resumo</h2><p style="margin-top:12px">O que custou mais ao grupo nesta fase e como foi resolvido.</p></div></div>
+    <div class="rsm">
+      <article class="dc"><div class="dc-h"><div><h3>Dificuldades gerais</h3></div></div><ol>
+        <li><i>1</i><span>Formas irregulares e curvas complexas: tablier, banco, moldura e carcaça.</span></li>
+        <li><i>2</i><span>Transições e tangência entre superfícies, como no V curvo, no shell e na moldura.</span></li>
+        <li><i>3</i><span>Encaixe entre as peças de cada um no assembly, com medidas e folgas diferentes.</span></li></ol></article>
+      <article class="dc"><div class="dc-h"><div><h3>Estratégias que adotámos</h3></div></div><ol>
+        <li><i>1</i><span>Ferramentas de superfícies: Boundary Surface, Filled Surface e Forma Livre.</span></li>
+        <li><i>2</i><span>Dividir o problema: começar pela parte mais simples e fazer por partes.</span></li>
+        <li><i>3</i><span>Usar referências (fotos, arestas e planos) e testar no assembly com relações.</span></li></ol></article>
+    </div>
+    <div class="dc-t" style="margin-top:18px"><span>Boundary Surface</span><span>Filled Surface</span><span>Forma Livre</span><span>Split Line</span><span>Surface Cut</span><span>Dome</span><span>Combine</span><span>LimitAngle</span><span>Hinge</span></div>
+  </div></div>
+
+  <div class="band dark" id="f3-assembly"><div class="wrap">
+    <div class="head"><h2>Assembly final</h2><p>As peças dos três montadas no SolidWorks, com as relações de movimento a funcionar.</p></div>
+    <div class="afv">
+      <div class="afv-v">
+        <video src="img/f3-assembly-final.mp4" poster="img/f3-assembly-final.jpg" controls muted loop playsinline preload="metadata" aria-label="Vídeo do assembly final do carro no SolidWorks"></video>
+        <span class="live afv-tag"><i></i>SolidWorks</span>
+      </div>
+      <div class="afv-l">
+        <h3>O que se vê no vídeo</h3>
+        <ul>
+          <li><b>Portas</b>abrem e fecham.</li>
+          <li><b>Mala</b>abre na traseira (LimitAngle).</li>
+          <li><b>Volante</b>roda no tablier.</li>
+          <li><b>Rodas</b>giram em torno do eixo (Hinge).</li>
+        </ul>
+        <p>Cada elemento montou as suas peças e o conjunto foi depois juntado num só assembly.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band swb" id="f3-sw-blender"><div class="wrap">
+    <div class="head"><h2>Do SolidWorks ao Blender</h2><p>O mesmo carro em duas etapas: o modelo feito no SolidWorks e a renderização feita no Blender, com o processo que seguimos. Arraste a barra para comparar.</p></div>
+    <div class="wipe" id="wipe" style="--p:50%">
+      <img src="img/f3-cmp-blender.jpg" alt="Renderização do carro no Blender, num estúdio com chão refletor" loading="lazy">
+      <div class="wipe-a"><img src="img/f3-cmp-sw.jpg" alt="O carro montado no SolidWorks, com as cores das peças e as arestas visíveis" loading="lazy"></div>
+      <span class="wl l">SolidWorks</span><span class="wl r">Blender</span>
+      <div class="wipe-h" aria-hidden="true"><i>‹ ›</i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar SolidWorks e Blender">
+    </div>
+    <div class="vs2">
+      <article><small>Etapa 1</small><h3>SolidWorks</h3><p>Modelação das peças e assembly do carro.</p>
+        <button class="zoom" type="button" data-g="f3cmp" data-full="img/f3-cmp-sw.jpg" data-cap="O carro no SolidWorks"><img src="img/f3-cmp-sw.jpg" alt="O carro no SolidWorks" loading="lazy"></button></article>
+      <div class="vs2-ar" aria-hidden="true"><span>→</span></div>
+      <article><small>Etapa 2</small><h3>Blender</h3><p>Materiais, luz, cena e render final.</p>
+        <button class="zoom" type="button" data-g="f3cmp" data-full="img/f3-cmp-blender.jpg" data-cap="O carro renderizado no Blender"><img src="img/f3-cmp-blender.jpg" alt="O carro renderizado no Blender" loading="lazy"></button></article>
+    </div>
+    <div class="bproc">
+      <div class="bproc-t">
+        <h3>Como fizemos os renders no Blender</h3>
+        <p>Usámos o Blender para renderizar os modelos e experimentar formas diferentes de compor e apresentar o produto.</p>
+        <div class="bsteps">
+          <div><i>1</i><b>Várias câmaras</b><span>Testámos ângulos, perspetivas e enquadramentos para encontrar as vistas que mostram melhor os detalhes do carro.</span></div>
+          <div><i>2</i><b>Materiais, cores e acabamentos</b><span>Procurámos aproximar o aspeto digital dos materiais reais.</span></div>
+          <div><i>3</i><b>Shader Editor e nodes</b><span>Trabalhámos com Shader Nodes e as suas ligações, combinando materiais para obter o efeito pretendido.</span></div>
+          <div><i>4</i><b>Luz, reflexos e texturas</b><span>Ajustámos as propriedades das superfícies para tornar o modelo mais realista.</span></div>
+        </div>
+      </div>
+      <figure class="bmat">
+        <button class="zoom" type="button" data-g="f3bm" data-full="img/f3-blender-material.jpg" data-cap="Material das rodas no Blender: black medium gloss plastic, com Principled BSDF"><img src="img/f3-blender-material.jpg" alt="Painel de materiais do Blender para as rodas: black medium gloss plastic e aluminum powdercoat, com Principled BSDF" loading="lazy"></button>
+        <figcaption>
+          <b>Exemplo: o material das rodas</b>
+          <ul>
+            <li><span>Materiais</span>plástico preto (pneu) e alumínio pintado (jante)</li>
+            <li><span>Shader</span>Principled BSDF</li>
+            <li><span>Metallic</span>0</li>
+            <li><span>Roughness</span>0,65 (brilho médio)</li>
+            <li><span>IOR</span>1,5</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="bgain">O Blender deu-nos competências de renderização, composição visual e criação de materiais, e completou o trabalho de modelação feito no SolidWorks.</p>
+    <div class="scroll"><table class="cmp">
+      <thead><tr><th></th><th>SolidWorks</th><th>Blender</th></tr></thead>
+      <tbody>
+        <tr><th>Para que serve</th><td>Construir a geometria e montar as peças</td><td>Apresentar o carro como produto final</td></tr>
+        <tr><th>Cores e materiais</th><td>Cores simples por peça, com as arestas pretas à vista</td><td>Plástico brilhante, com reflexos e sem linhas</td></tr>
+        <tr><th>Luz e cena</th><td>Fundo branco e uma sombra simples</td><td>Estúdio com chão escuro que reflete o carro e luz suave</td></tr>
+        <tr><th>Vidro</th><td>Transparente, sem reflexos</td><td>Transparente, com reflexos</td></tr>
+        <tr><th>Pormenores gráficos</th><td>Sem decoração</td><td>Corações, logótipo Hello Kitty e emblema na frente</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sim">
+      <div><h3>O que se mantém</h3><ul><li>A forma do carro descapotável.</li><li>As cores principais: carroçaria laranja, bancos bege, capota e pneus pretos, jantes cinzentas.</li></ul></div>
+      <div><h3>O que o Blender acrescenta</h3><ul><li>Materiais realistas e reflexos.</li><li>Uma cena de estúdio com luz e chão.</li><li>A decoração do carro real.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band obg" id="f3-objetivos"><div class="stars" aria-hidden="true"><i style="left:24.7%;top:12.7%;--s:18px;--t:1.92s;--d:2.59s">✦</i><i style="left:3.9%;top:54.6%;--s:14px;--t:3.20s;--d:4.01s">✦</i><i style="left:23.3%;top:53.4%;--s:14px;--t:3.12s;--d:4.14s">✦</i><i style="left:27.1%;top:91.6%;--s:10px;--t:3.32s;--d:4.09s">✦</i><i style="left:78.8%;top:21.2%;--s:14px;--t:1.16s;--d:4.22s">✦</i><i style="left:94.2%;top:82.8%;--s:14px;--t:0.35s;--d:3.67s">✦</i><i style="left:66.5%;top:50.6%;--s:12px;--t:0.99s;--d:2.99s">✦</i><i style="left:92.7%;top:79.9%;--s:22px;--t:3.36s;--d:2.42s">✦</i><i style="left:30.0%;top:69.3%;--s:14px;--t:3.39s;--d:3.47s">✦</i><i style="left:41.7%;top:59.3%;--s:18px;--t:1.81s;--d:2.89s">✦</i><i style="left:26.9%;top:78.0%;--s:10px;--t:0.19s;--d:3.72s">✦</i><i style="left:28.9%;top:53.3%;--s:18px;--t:2.80s;--d:2.70s">✦</i><i style="left:66.7%;top:9.2%;--s:12px;--t:2.54s;--d:3.33s">✦</i><i style="left:19.6%;top:44.0%;--s:22px;--t:1.28s;--d:3.57s">✦</i><i style="left:88.8%;top:12.5%;--s:10px;--t:2.83s;--d:2.98s">✦</i><i style="left:57.9%;top:84.0%;--s:10px;--t:1.32s;--d:2.77s">✦</i><i style="left:46.1%;top:7.0%;--s:10px;--t:3.58s;--d:4.40s">✦</i><i style="left:72.5%;top:93.2%;--s:10px;--t:1.29s;--d:3.08s">✦</i><i style="left:16.7%;top:64.3%;--s:22px;--t:2.72s;--d:2.56s">✦</i><i style="left:61.3%;top:87.0%;--s:14px;--t:0.55s;--d:3.20s">✦</i><i style="left:94.3%;top:34.1%;--s:10px;--t:1.45s;--d:3.36s">✦</i><i style="left:37.1%;top:78.6%;--s:14px;--t:2.29s;--d:3.32s">✦</i><i style="left:21.9%;top:89.2%;--s:10px;--t:0.24s;--d:2.52s">✦</i><i style="left:18.2%;top:66.6%;--s:12px;--t:2.43s;--d:3.55s">✦</i><i style="left:57.9%;top:33.2%;--s:10px;--t:0.49s;--d:3.51s">✦</i><i style="left:76.3%;top:41.5%;--s:12px;--t:1.91s;--d:2.91s">✦</i></div><div class="wrap">
+    <div class="head"><h2><svg class="st" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#f6c453"/></svg> Objetivos: o que queríamos e onde chegámos</h2><p>A nossa perspetiva no início da fase e o balanço no fim.</p></div>
+    <div class="obj">
+      <article class="ob">
+        <div class="ob-h"><small>Objetivo 1</small><span class="pill ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Melhorámos bastante</span></div>
+        <h3>Treinar os assemblies</h3>
+        <p class="ob-a"><b>No início</b>Foi a parte que falhou na Fase 1.</p>
+        <p class="ob-b"><b>No fim</b>Melhorámos bastante. Já conseguimos fazer muitos assemblies.</p>
+      </article>
+      <article class="ob">
+        <div class="ob-h"><small>Objetivo 2</small><span class="pill ok"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3d8089"/><path d="M5.3 9.3l2.5 2.4 4.9-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Continuado</span></div>
+        <h3>Continuar o trabalho de superfícies</h3>
+        <p class="ob-a"><b>No início</b>Completar o que tínhamos feito na Fase 2.</p>
+        <p class="ob-b"><b>No fim</b>Usámos superfícies em várias peças e aprendemos ferramentas novas, como o Boundary Surface e o Freeform.</p>
+      </article>
+    </div>
+    <div class="obf">
+      <div class="obf-t"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#f1e3c8"/><path d="M9 4.6v5.2" stroke="#8a5a12" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="#8a5a12"/></svg><h3>O que ficou por acertar</h3></div>
+      <p>Em parte por falta de tempo, nem tudo ficou em condições:</p>
+      <ul><li>faltou aplicar os parafusos;</li><li>ficaram alguns pormenores de interferências entre peças.</li></ul>
+    </div>
+    <p class="obv"><b>Balanço geral</b>No geral, achamos que esta fase correu bem.</p>
+  </div></div>
+
+  <div class="band tend" id="f3-equipa"><div class="wrap">
+    <div class="tend-g">
+      <div class="tend-t">
+        <span class="k">Fase 3</span>
+        <h2>Nós e o nosso carro</h2>
+        <p>Os três no carro, cada um com a sua parte do projeto.</p>
+        <ul>
+          <li style="--d:1"><i style="background:#f2a531"></i><span><b>Alexandra</b> · carroçaria</span></li>
+          <li style="--d:2"><i style="background:#f1e9bd"></i><span><b>Diogo</b> · interior e acessórios</span></li>
+          <li style="--d:3"><i style="background:#9aa0a6"></i><span><b>Vera</b> · base</span></li>
+        </ul>
+      </div>
+      <div class="tend-f">
+        <div class="tend-glow" aria-hidden="true"></div>
+        <button class="zoom tend-ph wide" type="button" data-g="f3eq" data-full="img/f3-equipa-carro.jpg" data-cap="Os três elementos do grupo num carro cor de laranja parecido com o carro de brinquedo"><img src="img/f3-equipa-carro.jpg" alt="Os três elementos do grupo num carro cor de laranja com corações, numa estrada de calçada ao pôr do sol" loading="lazy"></button>
+      </div>
+    </div>
   </div></div>
 </section>
 
@@ -640,10 +1445,43 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
 .foot a{color:#fff}
 .foot small{display:block;margin-top:12px;color:#7d9894}
 .logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px;background:#fff;padding:14px 20px;border-radius:12px}
-.logos img{height:46px;width:auto}.logos img.ua{height:36px}
+.logos img{height:52px;width:auto;display:block}.logos img.ua{height:40px}
 @media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav class="band" aria-label="Página anterior e seguinte" style="padding-top:0;padding-bottom:clamp(28px,4vw,48px)"><div class="wrap pager" id="pager"></div></nav>
+<style>
+.ia{background:var(--card);border-top:1px solid var(--line)}
+.ia .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.ia .ic{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--teal) 16%,var(--card));color:var(--link);display:grid;place-items:center}
+.ia h2{font-size:24px;margin-bottom:10px}
+.ia p{font-size:16px;color:var(--mut);margin:0 0 8px}
+.ia ul{margin:0 0 10px;padding-left:20px;font-size:16px;color:var(--mut)}
+@media(max-width:600px){.ia .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ia2" aria-labelledby="ia-t"><div class="wrap">
+  <div class="ia2-box">
+    <div class="ia2-h">
+      <span class="ia2-ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z" fill="currentColor"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor" opacity=".7"/></svg></span>
+      <div><small>Transparência</small><h2 id="ia-t">Declaração de uso de inteligência artificial</h2><p>O grupo usou duas ferramentas de inteligência artificial.</p></div>
+    </div>
+    <div class="ia2-g">
+      <article class="ia2-c">
+        <div class="ia2-t"><b>ChatGPT</b><span>OpenAI</span></div>
+        <div class="ia2-ph"><span>Fase 2</span><span>Fase 3</span></div>
+        <ul><li>Organização e estruturação das apresentações.</li><li>Apoio na modelação dos capacetes e das peças do carro em SOLIDWORKS.</li></ul>
+      </article>
+      <article class="ia2-c">
+        <div class="ia2-t"><b>Claude</b><span>Anthropic</span></div>
+        <div class="ia2-ph"><span>Fase 3</span><span>Site</span></div>
+        <ul><li>Fase 3: organização da apresentação e apoio na modelação das peças do carro.</li><li>Site: desenho e programação das páginas, visualizadores 3D e animações.</li><li>Organização e resumo dos textos do grupo e correção da redação.</li><li>Preparação das imagens e dos modelos 3D para a web.</li></ul>
+      </article>
+      <article class="ia2-c ia2-us">
+        <div class="ia2-t"><b>Trabalho do grupo</b><span>Diogo, Vera e Alexandra</span></div>
+        <ul><li>A modelação e os desenhos técnicos.</li><li>Os renders no Blender.</li><li>As fotografias dos objetos e das peças.</li><li>A revisão de todos os textos antes de os publicar.</li></ul>
+      </article>
+    </div>
+  </div>
+</div></section>
+<nav class="band" aria-label="Página anterior e seguinte" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap pager" id="pager"></div></nav>
 <footer class="band foot">
   <div class="wrap">
     <div>
@@ -678,15 +1516,78 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
   <p></p>
 </div>
 
+<script>document.documentElement.classList.add('js');</script>
 <script>
 {
   const VIEWS=['inicio','equipa','fase-1','fase-2','fase-3','ficheiros'];
-  const LABEL={inicio:'Home',equipa:'DVA','fase-1':'Fase 1 · Nerf','fase-2':'Fase 2 · Capacetes','fase-3':'Fase 3',ficheiros:'Downloads'};
+  const LABEL={inicio:'Home',equipa:'DVA','fase-1':'Fase 1 · Nerf','fase-2':'Fase 2 · Capacetes','fase-3':'Fase 3 · Carro',ficheiros:'Downloads'};
 
   // peças da Fase 1
   const parts=document.getElementById('parts');
   parts.innerHTML=Array.from({length:19},(_,i)=>{const n=String(i+1).padStart(2,'0');return `<button class="zoom" data-g="f1p" data-full="img/peca-${n}.jpg"><img src="img/peca-${n}.jpg" alt="Peça ${i+1} da Nerf modelada no SolidWorks" loading="lazy"></button>`}).join('');
 
+  // carrossel 3D das pecas
+  document.querySelectorAll('.car3d').forEach(box=>{
+    const src=document.getElementById(box.dataset.from);
+    const items=[...src.querySelectorAll('[data-full]')];
+    const N=items.length;if(!N)return;
+    const ring=document.createElement('div');ring.className='ring';box.appendChild(ring);
+    const fl=document.createElement('div');fl.className='floor';box.appendChild(fl);
+    const els=items.map((b,i)=>{const e=document.createElement('button');e.type='button';e.className='it';e.dataset.full=b.dataset.full;e.dataset.g=(b.dataset.g||'p')+'c';
+      const cap=b.dataset.cap||(box.dataset.label?box.dataset.label+' '+(i+1):'');e.dataset.cap=cap;e.setAttribute('aria-label',cap||'Peça');e.tabIndex=-1;
+      const im=document.createElement('img');im.src=b.querySelector('img').getAttribute('src');im.alt='';e.appendChild(im);ring.appendChild(e);return e;});
+    const bar=document.createElement('div');bar.className='carbar';
+    bar.innerHTML='<div class="nm"><span></span><small></small></div><div class="ctr"><button class="cbtn" type="button" aria-label="Peça anterior">‹</button><button class="cbtn" type="button" aria-label="Pausar ou retomar">❚❚</button><button class="cbtn" type="button" aria-label="Peça seguinte">›</button><button class="cbtn" type="button">Ver todas em grelha</button></div>';
+    box.after(bar);
+    const [bp,bs,bn,bg]=bar.querySelectorAll('button');const nm=bar.querySelector('.nm span'),sm=bar.querySelector('.nm small');
+    let ang=0,target=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,W=160,R=400,sc=1,vis=false,raf=0,drag=null,last=-1,moved=0;
+    const step=360/N;
+    function layout(){const w=box.clientWidth,h=box.clientHeight;W=Math.max(150,Math.min(h*.62,w*.34));R=Math.max(W*.9,(W/2+18)/Math.tan(Math.PI/N));
+      els.forEach(e=>{e.style.width=W+'px';e.style.height=W*1.1+'px';e.style.marginLeft=-W/2+'px';e.style.marginTop=-W*.55+'px';});
+      sc=1;box.style.perspective=Math.max(900,R*1.6)+'px';}
+    function paint(){ring.style.transform=`scale(${sc}) translateZ(${-R}px) rotateY(${-ang}deg)`;
+      let front=0,best=1e9;
+      els.forEach((e,i)=>{const a=i*step;e.style.transform=`rotateY(${a}deg) translateZ(${R}px)`;const d=((a-ang)%360+540)%360-180;const c=Math.cos(d*Math.PI/180);e.style.opacity=(.2+.8*Math.max(0,c)).toFixed(3);if(Math.abs(d)<best){best=Math.abs(d);front=i;}});
+      if(front!==last){if(last>=0){els[last].classList.remove('front');els[last].tabIndex=-1;}els[front].classList.add('front');els[front].tabIndex=0;last=front;nm.textContent=els[front].dataset.cap;sm.textContent=(front+1)+' de '+N;}}
+    function loop(){if(!vis){raf=0;return;}if(drag==null){if(target!=null){const d=target-ang;ang+=d*.12;if(Math.abs(d)<.05){ang=target;target=null;}}else if(auto)ang+=.12;}paint();raf=requestAnimationFrame(loop);}
+    new ResizeObserver(()=>{layout();paint();}).observe(box);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);}).observe(box);
+    const go=k=>{const base=Math.round((target??ang)/step);target=(base+k)*step;};
+    bp.onclick=()=>go(-1);bn.onclick=()=>go(1);
+    bs.onclick=()=>{auto=!auto;bs.textContent=auto?'❚❚':'▶';};if(!auto)bs.textContent='▶';
+    bg.onclick=()=>{const on=src.classList.toggle('on');bg.textContent=on?'Esconder a grelha':'Ver todas em grelha';};
+    box.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;target=null;box.classList.add('dragging');});
+    window.addEventListener('pointermove',e=>{if(drag==null)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a-dx*.25;});
+    window.addEventListener('pointerup',()=>{if(drag==null)return;drag=null;box.classList.remove('dragging');target=Math.round(ang/step)*step;});
+    box.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();return;}const it=e.target.closest('.it');if(it&&!it.classList.contains('front')){e.stopPropagation();e.preventDefault();const i=els.indexOf(it);const d=((i*step-ang)%360+540)%360-180;target=ang+d;}},true);
+    box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}if(e.key==='ArrowRight'){go(1);e.preventDefault();}});
+    layout();paint();
+  });
+
+  // slider de renders
+  {const sl=document.getElementById('sl');if(sl){
+    const sds=[...sl.querySelectorAll('.sd')],th=[...document.querySelectorAll('#slt button')],caps=JSON.parse(sl.dataset.caps);
+    const cb=sl.querySelector('.cap b'),cs=sl.querySelector('.cap span'),pg=sl.querySelector('.pg'),bar=sl.querySelector('.bar');
+    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,timer=0,vis=false,hover=false,t0=0;const DUR=6000;
+    function show(n){k=(n+sds.length)%sds.length;sds.forEach((e,i)=>e.classList.toggle('on',i===k));th.forEach((e,i)=>e.classList.toggle('on',i===k));
+      cb.textContent=caps[k][0];cs.textContent=caps[k][1];pg.textContent=(k+1)+' / '+sds.length;t0=performance.now();}
+    function tick(t){if(!vis||red){timer=0;return;}if(hover){t0=t-(parseFloat(bar.style.width)||0)/100*DUR;}else{const p=(t-t0)/DUR;bar.style.width=Math.min(100,p*100)+'%';if(p>=1)show(k+1);}timer=requestAnimationFrame(tick);}
+    sl.querySelector('.ar.l').onclick=()=>show(k-1);sl.querySelector('.ar.r').onclick=()=>show(k+1);
+    th.forEach((b,i)=>b.onclick=()=>show(i));
+    sl.addEventListener('mouseenter',()=>{hover=true;});sl.addEventListener('mouseleave',()=>{hover=false;});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){t0=performance.now();if(!timer)timer=requestAnimationFrame(tick);}}).observe(sl);
+  }}
+
+  // video do assembly: toca quando visivel
+  {const v=document.querySelector('#f3-assembly video');if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(es=>{es[0].isIntersecting?v.play().catch(()=>{}):v.pause();},{threshold:.4}).observe(v);}}
+  // comparacao SolidWorks / Blender
+  {const w=document.getElementById('wipe');if(w){const r=w.querySelector('input');const f=()=>w.style.setProperty('--p',r.value+'%');r.addEventListener('input',f);f();}}
+  // separadores do processo
+  document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click',()=>{
+    const sc=b.closest('.wrap');
+    sc.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    sc.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  }));
   // router
   const pager=document.getElementById('pager');
   function show(v){
@@ -716,6 +1617,124 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
   lb.addEventListener('click',e=>{if(e.target===lb)close();});
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 }
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+{
+  // revelar secções ao fazer scroll
+  const els=document.querySelectorAll('.view .band>.wrap, .pc, .dc, .mem, .step, .doc, .dli');
+  els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));
+  // ao mudar de página, voltar a observar o que ficou visível
+  window.addEventListener('hashchange',()=>setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in');}),60));
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {toCreasedNormals,mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MATS={
+  nerf:()=>new THREE.MeshPhysicalMaterial({color:0x8fb0c9,roughness:.45,metalness:0,clearcoat:.4,clearcoatRoughness:.4}),
+  shell:()=>new THREE.MeshPhysicalMaterial({color:0x1c1e20,roughness:.3,metalness:.05,clearcoat:1,clearcoatRoughness:.12}),
+  black:()=>new THREE.MeshPhysicalMaterial({color:0x121314,roughness:.55,metalness:0}),
+  visor:()=>new THREE.MeshPhysicalMaterial({color:0x9aa3a8,roughness:.08,metalness:0,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide}),
+  grey:()=>new THREE.MeshPhysicalMaterial({color:0xd4d7d9,roughness:.35,metalness:0,clearcoat:.5,clearcoatRoughness:.25}),
+  yellow:()=>new THREE.MeshPhysicalMaterial({color:0xc6df1c,roughness:.35,metalness:0,clearcoat:.5,clearcoatRoughness:.2}),
+  blue:()=>new THREE.MeshPhysicalMaterial({color:0x2a4aa0,roughness:.38,metalness:0,clearcoat:.5,clearcoatRoughness:.25}),
+  orange:()=>new THREE.MeshPhysicalMaterial({color:0xc7570e,roughness:.4,metalness:0,clearcoat:.4,clearcoatRoughness:.3}),
+  ngrey:()=>new THREE.MeshPhysicalMaterial({color:0x7f8386,roughness:.5,metalness:0}),
+  corange:()=>new THREE.MeshPhysicalMaterial({color:0xe8891a,roughness:.32,metalness:0,clearcoat:.9,clearcoatRoughness:.15}),
+  beige:()=>new THREE.MeshPhysicalMaterial({color:0xdcc98e,roughness:.55,metalness:0}),
+  dark:()=>new THREE.MeshPhysicalMaterial({color:0x3a3d40,roughness:.5,metalness:0}),
+  chrome:()=>new THREE.MeshPhysicalMaterial({color:0xe6e8ea,roughness:.15,metalness:.6}),
+  red:()=>new THREE.MeshPhysicalMaterial({color:0xb3121c,roughness:.25,metalness:0,clearcoat:.8}),
+  logo:()=>new THREE.MeshPhysicalMaterial({color:0x51b400,roughness:.32,metalness:0,clearcoat:.8,clearcoatRoughness:.15})
+};
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const cache={};
+function loadGeo(url){
+  if(!cache[url])cache[url]=import(new URL(url,location.href).href).then(m=>{const bin=atob(m.default),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return loader.parseAsync(u8.buffer,'');}).then(g=>{
+    g.scene.updateMatrixWorld(true);const parts=[];
+    g.scene.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,a=new Float32Array(p.count*3);
+      for(let i=0;i<p.count;i++){a[i*3]=p.getX(i);a[i*3+1]=p.getY(i);a[i*3+2]=p.getZ(i);}
+      let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(a,3));if(o.geometry.index)geo.setIndex(o.geometry.index.clone());
+      geo.applyMatrix4(o.matrixWorld);
+      const name=(o.name||(o.parent&&o.parent.name)||'').replace(/[_0-9.]+$/,'');
+      parts.push({name,geo:toCreasedNormals(geo,Math.PI/3.2)});});
+    return parts;});
+  return cache[url];
+}
+const UA={"outer":[[-0.4182,0.3902],[-0.4361,0.3703],[-0.4481,0.3503],[-0.4541,0.3363],[-0.4581,0.3124],[-0.4601,0.3104],[-0.4601,-0.3862],[-0.4581,-0.3882],[-0.4581,-0.3962],[-0.4521,-0.4162],[-0.4321,-0.4501],[-0.4142,-0.4681],[-0.3942,-0.482],[-0.3643,-0.494],[-0.3463,-0.496],[-0.3443,-0.498],[0.3423,-0.498],[0.3443,-0.496],[0.3623,-0.494],[0.3743,-0.488],[0.3782,-0.488],[0.3982,-0.478],[0.4142,-0.4661],[0.4281,-0.4521],[0.4441,-0.4281],[0.4541,-0.4022],[0.4561,-0.3862],[0.4581,-0.3842],[0.4581,0.3064],[0.4561,0.3084],[0.4561,0.3184],[0.4541,0.3204],[0.4541,0.3283],[0.4501,0.3403],[0.4321,0.3723],[0.4082,0.3962],[0.3802,0.4122],[0.3543,0.4202],[0.3343,0.4202],[0.3224,0.4142],[0.3124,0.4042],[0.2226,0.2904],[0.2086,0.2764],[0.1806,0.2625],[0.1727,0.2625],[0.1707,0.2605],[0.1387,0.2625],[0.1108,0.2764],[0.0888,0.3004],[0.0788,0.3244],[0.0768,0.3683],[0.0749,0.3703],[0.0749,0.3782],[0.0709,0.3862],[0.0709,0.3922],[0.0609,0.4122],[0.0609,0.4162],[0.0369,0.4501],[0.017,0.4681],[-0.017,0.488],[-0.0489,0.498],[-0.0709,0.5],[-0.0808,0.492],[-0.0808,0.3323],[-0.0828,0.3303],[-0.0848,0.3144],[-0.0988,0.2904],[-0.1188,0.2725],[-0.1347,0.2645],[-0.1487,0.2605],[-0.1727,0.2605],[-0.1747,0.2625],[-0.1886,0.2645],[-0.2046,0.2725],[-0.2265,0.2924],[-0.2665,0.3443],[-0.2764,0.3543],[-0.2824,0.3643],[-0.2924,0.3743],[-0.2984,0.3842],[-0.3244,0.4142],[-0.3363,0.4202],[-0.3563,0.4202],[-0.3583,0.4182],[-0.3723,0.4162],[-0.4022,0.4022]],"holes":[[[-0.3303,-0.0828],[-0.3184,-0.0689],[-0.3124,-0.0669],[-0.1128,-0.0669],[-0.1108,-0.0689],[-0.0988,-0.0689],[-0.0868,-0.0729],[-0.0649,-0.0848],[-0.0449,-0.1048],[-0.0329,-0.1248],[-0.023,-0.1327],[-0.009,-0.1387],[0.021,-0.1387],[0.0409,-0.1287],[0.0569,-0.1048],[0.0768,-0.0848],[0.0988,-0.0729],[0.1128,-0.0689],[0.1228,-0.0689],[0.1248,-0.0669],[0.3064,-0.0669],[0.3084,-0.0689],[0.3144,-0.0689],[0.3244,-0.0768],[0.3283,-0.0848],[0.3283,-0.3503],[0.3263,-0.3563],[0.3124,-0.3683],[0.1208,-0.3683],[0.1188,-0.3703],[0.1088,-0.3703],[0.0848,-0.3802],[0.0709,-0.3902],[0.0549,-0.4082],[0.0489,-0.4202],[0.0349,-0.4341],[0.017,-0.4401],[-0.003,-0.4401],[-0.005,-0.4381],[-0.019,-0.4361],[-0.0369,-0.4202],[-0.0429,-0.4082],[-0.0609,-0.3882],[-0.0689,-0.3822],[-0.0968,-0.3703],[-0.1068,-0.3703],[-0.1088,-0.3683],[-0.3144,-0.3683],[-0.3244,-0.3623],[-0.3303,-0.3523]]]};
+function logoParts(){
+  const sh=new THREE.Shape(UA.outer.map(p=>new THREE.Vector2(p[0],p[1])));
+  for(const h of UA.holes)sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:true,bevelThickness:.018,bevelSize:.012,bevelSegments:6,curveSegments:8});
+  geo.center();return Promise.resolve([{name:'logo',geo}]);
+}
+function shadowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(13,23,23,.45)');g.addColorStop(1,'rgba(13,23,23,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+const STEX=shadowTex();
+
+function viewer(el){
+  const canvas=document.createElement('canvas');el.prepend(canvas);
+  const st=el.querySelector('.vs');
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){if(st)st.textContent='O seu navegador não mostra modelos 3D.';return null;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(2,3,2);scene.add(key);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,10000);
+  const ctl=new OrbitControls(cam,canvas);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=1.4;
+  const grp=new THREE.Group();scene.add(grp);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:STEX,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;scene.add(sh);
+  let mesh=null,vis=false,raf=0,R=1,dist=1,token=0;
+  const size=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  const draw=()=>{ctl.update();renderer.render(scene,cam);};
+  const loop=()=>{if(!vis){raf=0;return;}draw();raf=requestAnimationFrame(loop);};
+  new ResizeObserver(()=>{size();draw();}).observe(el);
+  const home=()=>{cam.position.set(R*.15*dist,R*.55*dist,R*dist);ctl.target.set(0,0,0);cam.near=R/50;cam.far=R*50;cam.updateProjectionMatrix();ctl.update();};
+  async function set(url,mat,up){
+    const t=++token;if(st){st.classList.remove('off');st.textContent='A carregar o modelo 3D…';}
+    let geo;try{geo=await (url==='logo'?logoParts():loadGeo(url));}catch(e){if(st)st.textContent='Não foi possível carregar o modelo.';return;}
+    if(t!==token)return;
+    if(mesh){grp.remove(mesh);mesh.traverse(o=>{if(o.material)o.material.dispose();});}
+    mesh=new THREE.Group();
+    for(const p of geo){let mk=MATS[p.name]?p.name:mat;if(mat==='nerf'&&mk==='grey')mk='ngrey';const me=new THREE.Mesh(p.geo,MATS[mk]());if(mk==='visor')me.renderOrder=2;mesh.add(me);
+      if('edges' in el.dataset&&mk!=='visor'){const eg=new THREE.EdgesGeometry(p.geo,38);mesh.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x000000,transparent:true,opacity:.35})));}}
+    if(up==='z')mesh.rotation.x=-Math.PI/2;
+    grp.add(mesh);grp.position.set(0,0,0);grp.updateMatrixWorld(true);
+    const b=new THREE.Box3().setFromObject(mesh),c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());
+    mesh.position.sub(c);R=sz.length()/2;
+    sh.scale.set(sz.x*1.5,Math.max(sz.z,sz.x*.45)*1.5,1);sh.position.y=-sz.y/2-R*.01;
+    dist=(url==='logo'?3.6:2.9)/Math.min(1,cam.aspect||1)**.5;home();
+    if(st)st.classList.add('off');draw();
+  }
+  const vc=document.createElement('div');vc.className='vc';
+  vc.innerHTML='<button type="button" aria-label="Aproximar">+</button><button type="button" aria-label="Afastar">−</button><button type="button" aria-label="Pausar ou retomar a rotação">❚❚</button><button type="button" aria-label="Repor a vista">↺</button>';
+  const [bi,bo,bp,br]=vc.querySelectorAll('button');
+  const zoom=f=>{dist=Math.min(6,Math.max(1.2,dist*f));const d=cam.position.clone().sub(ctl.target).setLength(R*dist*1.03);cam.position.copy(ctl.target).add(d);draw();};
+  bi.onclick=()=>zoom(.8);bo.onclick=()=>zoom(1.25);
+  bp.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;bp.textContent=ctl.autoRotate?'❚❚':'▶';};
+  if(!ctl.autoRotate)bp.textContent='▶';
+  br.onclick=()=>{dist=2.9/Math.min(1,cam.aspect||1)**.5;home();draw();};
+  if(!('nozoom' in el.dataset))el.appendChild(vc);
+  let started=false;
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!started){started=true;size();set(el.dataset.model,el.dataset.mat,el.dataset.up);}if(!raf)raf=requestAnimationFrame(loop);}}).observe(el);
+  return {set:(u,m,up)=>{started=true;el.dataset.model=u;el.dataset.mat=m;return set(u,m,up);}};
+}
+const V=new Map();
+document.querySelectorAll('.v3d').forEach(el=>{const v=viewer(el);if(v)V.set(el,v);});
+const f2=document.getElementById('f2v');
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('f2who').textContent=b.dataset.who;
+  const v=V.get(f2);if(v)v.set(b.dataset.model,b.dataset.mat);
+}));
 </script>
 </body>
 </html>
